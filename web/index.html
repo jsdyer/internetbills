@@ -1,40 +1,25 @@
 <!doctype html>
-<html lang="en-CA" data-theme="forest">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
-  {{VISIT_COUNTER}}
-</head>
-<body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
-      </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
-    </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
-  </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
-</body>
-</html>
+<html lang="en-CA" data-theme="custom"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{{DESCRIPTION}}"><meta name="referrer" content="no-referrer">
+<title>Canadian internet and mobile prices over time | Internet Bills · CoolCode</title>
+<link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./common.css"><link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>{{VISIT_COUNTER}}
+</head><body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to content</a>
+<header><a href="https://coolcode.ca/"><img src="./mark.svg" width="34" height="34" alt="">CoolCode.ca</a><nav><a href="#sources">Sources &amp; method</a><a href="{{SOURCE_URL}}">GitHub</a>{{ISSUE_LINK}}</nav></header>
+<main id="main"><div class="intro"><div class="kicker">Canada &nbsp; / &nbsp; The monthly bill</div><h1>{{TITLE}}</h1><p>{{DESCRIPTION}}</p>{{COMMITMENTS}}</div>
+<p id="loading" role="status">Opening the local records…</p><noscript>Enable JavaScript to explore the data or follow the source links below.</noscript>
+<div id="work" hidden><div class="controls"><label class="wide">Service and study<select id="service"><option value="fixed">Home internet · 2025 study</option><option value="mobile">Mobile · 2025 study</option><option value="archive">Earlier home internet · 2023 study</option></select></label><label>Service level<select id="level"></select></label><label>Study area<select id="region"></select></label><label>Year<select id="year"></select></label></div>
+<div class="band gap" id="headline" aria-live="polite"></div>
+<p class="note" id="method"></p>
+<div class="duo" id="charts"><section class="panel"><h2 id="historyTitle"></h2><p>Select a year to compare places.</p><div id="history"></div></section><section class="panel"><h2 id="placeTitle"></h2><p>Select a place to see its history.</p><div id="places"></div></section></div>
+<section class="panel gap"><h2>Where does my bill land?</h2><p>Enter the monthly service charge before tax. Separate out devices, TV and other extras if you can. Only the study selection goes into a copied link.</p><div class="controls"><label>Your monthly charge ($)<input id="bill" type="number" min="0" step=".01" inputmode="decimal" placeholder="75.00" autocomplete="off"></label><label><span id="unit"></span> (optional)<input id="speed" type="number" min="0" step="any" inputmode="decimal" autocomplete="off"></label><button id="clear">Clear my figures</button></div><div id="receipt" class="receipt" aria-live="polite"></div></section>
+<section class="panel gap" id="offers"><h2>What was the lowest advertised price?</h2><p>Separate 2025 regional sample, in whole Canadian dollars per month. The study groups Atlantic Canada, BC with Alberta, and Yukon with the Northwest Territories here. Prices can differ from the historical table above.</p><div id="pairs"></div><p id="caution" class="compact"></p></section>
+<section class="panel gap"><h2>Remember paying for dial-up?</h2><p>In 2001 the CRTC described monthly dial-up prices of about <strong>$10 for light use</strong> and <strong>$25 for heavy use</strong>. That gives a little context for the first broadband prices. The services and the buying power of a dollar have both changed.</p><a href="https://publications.gc.ca/collections/collection_2013/crtc/BC9-13-2001-eng.pdf#page=58">Read the 2001 CRTC report (PDF)</a> <button id="early">See early broadband</button></section>
+<button id="csv" class="gap">Download this level’s history (CSV)</button>
+<div class="actions"><button id="share">Copy view link</button><button id="print">Print</button><span id="shared" role="status"></span></div></div>
+<!-- common-use-links -->
+<section id="sources"><h2>Sources and method</h2><p>We transcribed ISED’s <a id="newSource">2025 price study</a> (Appendix B, historical and available prices) and <a id="oldSource">2023 study</a> (Appendix 2 and the three northern cities). Select a year above for its table link. Prices are nominal Canadian dollars per month. A dash means no price was published. Study samples cannot establish what you could order at your address.</p>
+<p>The Canada row uses the published national figure. Regional labels follow the tables and represent sampled markets. Providers, promotions, weights, service definitions and geography change. We keep each edition separate. CSV files contain the historical table for the selected level and leave unavailable cells blank.</p><p>CoolCode counts aggregate visits. Searches and calculations run in this browser. Following a source link opens that publisher’s site.</p>
+<nav class="row gap" aria-label="Related tools"><a href="/plancost/">Plan Cost</a><a href="/broadbandatlas/">Broadband Atlas</a><a href="/ispreportcard/">ISP Report Card</a><a href="/ccts-ledger/">CCTS Ledger</a><a href="/slowweb/">Slow Web</a></nav></section></main>
+<footer>By Jeffrey Dyer · <a href="https://coolcode.ca/">CoolCode.ca</a><a href="{{SOURCE_URL}}/tree/main/web/data">Download data</a></footer></body></html>

@@ -1,16 +1,26 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "internetbills",
+  "title": "Internet Bills",
+  "description": "Compare your home internet or mobile bill with Canadian price studies. Explore what different speeds and data allowances cost across regions and years.",
+  "category": "money",
+  "tags": [
+    "Canada",
+    "broadband",
+    "mobile",
+    "wireless",
+    "prices",
+    "internet",
+    "bills",
+    "ISED",
+    "history"
+  ],
+  "icon": "chart-no-axes-combined",
+  "url": "/internetbills/",
+  "source": "https://github.com/jsdyer/internetbills",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "reference",
+    "detail": "Innovation, Science and Economic Development Canada, historical telecommunications price comparisons and regional service baskets."
   }
 }
