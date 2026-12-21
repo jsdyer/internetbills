@@ -6,18 +6,77 @@
 <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./common.css"><link rel="stylesheet" href="./style.css">
 <script type="module" src="./app.mjs"></script>{{VISIT_COUNTER}}
 </head><body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to content</a>
-<header><a href="https://coolcode.ca/"><img src="./mark.svg" width="34" height="34" alt="">CoolCode.ca</a><nav><a href="#sources">Sources &amp; method</a><a href="{{SOURCE_URL}}">GitHub</a>{{ISSUE_LINK}}</nav></header>
-<main id="main"><div class="intro"><div class="kicker">Canada &nbsp; / &nbsp; The monthly bill</div><h1>{{TITLE}}</h1><p>{{DESCRIPTION}}</p>{{COMMITMENTS}}</div>
-<p id="loading" role="status">Opening the local records…</p><noscript>Enable JavaScript to explore the data or follow the source links below.</noscript>
-<div id="work" hidden><div class="controls"><label class="wide">Service and study<select id="service"><option value="fixed">Home internet · 2025 study</option><option value="mobile">Mobile · 2025 study</option><option value="archive">Earlier home internet · 2023 study</option></select></label><label>Service level<select id="level"></select></label><label>Study area<select id="region"></select></label><label>Year<select id="year"></select></label></div>
-<div class="band gap" id="headline" aria-live="polite"></div>
-<p class="note" id="method"></p>
-<div class="duo" id="charts"><section class="panel"><h2 id="historyTitle"></h2><p>Select a year to compare places.</p><div id="history"></div></section><section class="panel"><h2 id="placeTitle"></h2><p>Select a place to see its history.</p><div id="places"></div></section></div>
-<section class="panel gap"><h2>Where does my bill land?</h2><p>Enter the monthly service charge before tax. Separate out devices, TV and other extras if you can. Only the study selection goes into a copied link.</p><div class="controls"><label>Your monthly charge ($)<input id="bill" type="number" min="0" step=".01" inputmode="decimal" placeholder="75.00" autocomplete="off"></label><label><span id="unit"></span> (optional)<input id="speed" type="number" min="0" step="any" inputmode="decimal" autocomplete="off"></label><button id="clear">Clear my figures</button></div><div id="receipt" class="receipt" aria-live="polite"></div></section>
+<header><a href="https://coolcode.ca/"><img src="./mark.svg" width="34" height="34" alt="">CoolCode.ca</a><button type="button" class="plain" id="jump-bill" hidden>Check my bill</button><nav><a href="#sources">Sources &amp; method</a><a href="{{SOURCE_URL}}">GitHub</a>{{ISSUE_LINK}}</nav></header>
+<main id="main">
+<div class="intro">
+  <div class="title-line">
+    <div class="kicker">Canada &nbsp;/&nbsp; Monthly service</div>
+    <h1>{{TITLE}}</h1>
+    <img src="./router.svg" width="382" height="176" alt="">
+  </div>
+  <p>Compare your internet or mobile bill with Canadian study prices. Check how rates varied by year, area and service level.</p>{{COMMITMENTS}}
+</div>
+<p id="loading" role="status">Opening the local records…</p>
+<noscript>Enable JavaScript to explore the data or follow the source links below.</noscript>
+<div id="work" hidden>
+  <div class="controls" id="study">
+    <label>Service and study
+      <select id="service">
+        <option value="fixed">Home internet · 2025 study</option>
+        <option value="mobile">Mobile · 2025 study</option>
+        <option value="archive">Earlier home internet · 2023 study</option>
+      </select>
+    </label>
+    <label>Service level<select id="level"></select></label>
+    <label>Study area<select id="region"></select></label>
+    <label>Year<select id="year"></select></label>
+  </div>
+  <div class="duo statement">
+    <section class="band" aria-label="Study average">
+      <div id="headline" tabindex="-1" aria-live="polite"></div>
+      <div id="reference" role="status"></div>
+      <div class="row" id="compare">
+        <button id="pin">Pin study price</button>
+        <button id="swap" hidden>Swap</button>
+        <button id="unpin" hidden>Unpin</button>
+        <button id="available" hidden></button>
+      </div>
+    </section>
+    <section class="paper" aria-labelledby="your-bill">
+      <h2 id="your-bill">Where does my bill land?</h2>
+      <p>Use the monthly charge before tax. Exclude devices, TV and extras. Your figures stay in this tab.</p>
+      <div class="controls">
+        <label>Monthly charge ($)<input id="bill" type="number" min="0" step=".01" inputmode="decimal" placeholder="75.00" autocomplete="off"></label>
+        <label><span><span id="unit"></span> (optional)</span><input id="speed" type="number" min="0" step="any" inputmode="decimal" autocomplete="off"></label>
+      </div>
+      <div id="receipt" class="receipt" aria-live="polite"></div>
+      <button id="clear">Clear my figures</button>
+    </section>
+  </div>
+  <div class="actions">
+    <button id="share">Copy view link</button>
+    <button id="csv">Download this level’s history (CSV)</button>
+    <button id="print">Print</button>
+    <span id="shared" role="status">Shared links include study selections only.</span>
+  </div>
+  <p class="note" id="method"></p>
+  <div class="duo" id="charts">
+    <section class="panel">
+      <h2 id="historyTitle"></h2>
+      <p>Select a year to compare places.</p>
+      <div id="history"></div>
+      <button type="button" class="plain back">Back to comparison</button>
+    </section>
+    <section class="panel">
+      <h2 id="placeTitle"></h2>
+      <p>Select a place to see its history.</p>
+      <div id="places"></div>
+      <button type="button" class="plain back">Back to comparison</button>
+    </section>
+  </div>
 <section class="panel gap" id="offers"><h2>What was the lowest advertised price?</h2><p>Separate 2025 regional sample, in whole Canadian dollars per month. The study groups Atlantic Canada, BC with Alberta, and Yukon with the Northwest Territories here. Prices can differ from the historical table above.</p><div id="pairs"></div><p id="caution" class="compact"></p></section>
 <section class="panel gap"><h2>Remember paying for dial-up?</h2><p>In 2001 the CRTC described monthly dial-up prices of about <strong>$10 for light use</strong> and <strong>$25 for heavy use</strong>. That gives a little context for the first broadband prices. The services and the buying power of a dollar have both changed.</p><a href="https://publications.gc.ca/collections/collection_2013/crtc/BC9-13-2001-eng.pdf#page=58">Read the 2001 CRTC report (PDF)</a> <button id="early">See early broadband</button></section>
-<button id="csv" class="gap">Download this level’s history (CSV)</button>
-<div class="actions"><button id="share">Copy view link</button><button id="print">Print</button><span id="shared" role="status"></span></div></div>
+</div>
 <!-- common-use-links -->
 <section id="sources"><h2>Sources and method</h2><p>We transcribed ISED’s <a id="newSource">2025 price study</a> (Appendix B, historical and available prices) and <a id="oldSource">2023 study</a> (Appendix 2 and the three northern cities). Select a year above for its table link. Prices are nominal Canadian dollars per month. A dash means no price was published. Study samples cannot establish what you could order at your address.</p>
 <p>The Canada row uses the published national figure. Regional labels follow the tables and represent sampled markets. Providers, promotions, weights, service definitions and geography change. We keep each edition separate. CSV files contain the historical table for the selected level and leave unavailable cells blank.</p><p>CoolCode counts aggregate visits. Searches and calculations run in this browser. Following a source link opens that publisher’s site.</p>

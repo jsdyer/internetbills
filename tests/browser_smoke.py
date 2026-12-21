@@ -15,16 +15,36 @@ class Quiet(SimpleHTTPRequestHandler):
 def exercise(page):
 
     assert "$83.65" in page.inner_text("#headline")
+    if page.is_visible("#jump-bill"):
+        page.click("#jump-bill")
+        assert page.evaluate("document.activeElement.id") == "bill"
     page.fill("#bill", "100")
     page.fill("#speed", "500")
     assert "$16.35" in page.inner_text("#receipt") and "$0.20" in page.inner_text(
         "#receipt"
     )
+    page.click("#pin")
+    page.select_option("#year", "2024")
+    assert "$4.91 less" in page.inner_text("#reference")
+    page.click("#swap")
+    assert "$4.91 more" in page.inner_text("#reference")
+    assert "$16.35" in page.inner_text("#receipt")
     page.click("#share")
+    assert "pinArea=Canada" in page.url and "pinYear=2024" in page.url
     assert "bill=" not in page.url and "speed=" not in page.url
+    page.reload()
+    page.wait_for_selector("#swap")
+    assert "$4.91 more" in page.inner_text("#reference")
+    page.select_option("#level", "7")
+    assert not page.is_visible("#swap")
+    page.select_option("#year", "2021")
+    assert "No published price" in page.inner_text("#headline")
+    page.click("#available")
+    assert page.input_value("#year") == "2024"
     page.select_option("#service", "mobile")
     page.select_option("#level", "6")
     assert "No published price" in page.inner_text("#headline")
+    assert page.get_attribute("#reference a", "href") == "#offers"
     page.click("#early")
     assert "$32.88" in page.inner_text("#headline")
     page.select_option("#year", "2023")

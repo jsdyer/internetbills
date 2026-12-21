@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 382 176" fill="none">
+  <defs>
+    <linearGradient id="lid" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#f9fffd"/><stop offset="1" stop-color="#a5dcd8"/>
+    </linearGradient>
+    <pattern id="dots" patternUnits="userSpaceOnUse" width="6" height="6">
+      <circle cx="3" cy="3" r="1" fill="#379fa7"/>
+    </pattern>
+  </defs>
+  <path d="M48 36h278v116H48z" fill="url(#dots)"/>
+  <ellipse cx="197" cy="144" rx="159" ry="15" fill="#9dd9d7"/>
+  <g stroke="#112847" stroke-linejoin="round">
+    <!-- Network cable -->
+    <path d="M148 111H45C-2 111 3 160 50 160H241Q255 160 265 153L288 146" stroke-width="11"/>
+    <path d="M148 111H45C-2 111 3 160 50 160H241Q255 160 265 153L288 146" stroke="#f09742" stroke-width="7"/>
+    <path d="M148 109H45C-2 109 3 158 50 158H241Q255 158 265 151L288 144" stroke="#ffd98b" stroke-width="2"/>
+    <!-- Wall statement -->
+    <g transform="translate(255 10) rotate(13 51 66)">
+      <path d="M3 4h89l16 17v96l-8-4-7 5-7-5-7 5-7-5-7 5-7-5-7 5-7-5-7 5-7-5-7 5-7-5-7 5-6-4z" stroke="none" fill="#6db8b7"/>
+      <path d="M0 0h89l16 17v96l-7-4-7 5-7-5-7 5-7-5-7 5-7-5-7 5-7-5-7 5-7-5-7 5-7-5-7 5-7-5z" stroke-width="2.5" fill="#fffef6"/>
+      <path d="M89 0l16 17H89z" stroke-width="2" fill="#f9c27e"/>
+      <g stroke-width="3">
+        <path d="M11 16h36m-36 8h22" stroke-width="5"/>
+        <path d="M11 40h44m14 0h23M11 51h35m23 0h23M11 62h39m19 0h23" stroke="#63919c"/>
+        <path d="M11 75h82" stroke-width="2" stroke-dasharray="4 3"/>
+        <path d="M11 89h28m14 0h39" stroke-width="6"/>
+      </g>
+    </g>
+    <!-- Wi-Fi and antennas -->
+    <g stroke-linecap="round">
+      <path d="M94 91L76 25M231 91l18-66" stroke-width="12"/>
+      <path d="M94 91L76 25M231 91l18-66" stroke="#487393" stroke-width="7"/>
+      <path d="M91 91L73 25M228 91l18-66" stroke="#b6d9e5" stroke-width="2"/>
+      <path d="M115 27q47-37 94 0M129 41q33-25 66 0M144 55q18-14 36 0" stroke="#006b75" stroke-width="9"/>
+      <circle cx="162" cy="67" r="5" stroke="#006b75" fill="#006b75"/>
+    </g>
+    <!-- Vented casing -->
+    <path d="M55 106l31-26h157l29 26v31q0 7-7 7H62q-7 0-7-7z" fill="#123e62" stroke-width="3"/>
+    <path d="M55 106l31-26h157l29 26v7H55z" fill="url(#lid)" stroke-width="2"/>
+    <path d="M58 108h211" stroke="white" stroke-width="3"/>
+    <path d="M82 100l11-11h44l-6 11zm103-11h45l10 11h-50z" stroke="#42878e" opacity=".8" fill="url(#dots)"/>
+    <rect x="64" y="120" width="89" height="17" rx="4" fill="#0a2439"/>
+    <g fill="#52edb6">
+      <circle cx="75" cy="128" r="4"/><circle cx="88" cy="128" r="4"/><circle cx="101" cy="128" r="4"/>
+      <circle cx="114" cy="128" r="4"/><circle cx="127" cy="128" r="4"/><circle cx="140" cy="128" r="4" fill="#ffc050"/>
+    </g>
+    <path d="M205 124h51m-51 5h51m-51 5h51" stroke-width="2" stroke="#77acba"/>
+    <path d="M68 145h21v4H68zm168 0h21v4h-21z" fill="#112847"/>
+    <g transform="translate(286 137) rotate(-12)">
+      <path d="M0 0h28V-4h19v26H26v-4H0z" fill="#ffc568" stroke-width="2.5"/>
+      <path d="M27 1h18M27 6h18M27 11h18M27 16h18M7 1v16M13 1v16M19 1v16" stroke-width="2"/>
+    </g>
+  </g>
+</svg>

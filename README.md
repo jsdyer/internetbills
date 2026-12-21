@@ -6,6 +6,14 @@ Compare your home internet or mobile bill with Canadian price studies. Explore w
 Compare your bill with a Canadian study price. Pick a speed or mobile data level and select a year or area in the charts. The earlier study includes broadband back to 2008 and three northern cities in 2023.
 <!-- /coolcode:guide -->
 
+## Compare public prices
+
+Use **Pin study price** to keep one published amount in view. Select another year or area in the same service level, or tap a bar. The difference is the selected monthly amount minus the pinned amount, in nominal Canadian dollars. **Swap** reverses the comparison. A new study or level clears the pin.
+
+For example, [compare Canada in 2024 and 2025](https://coolcode.ca/internetbills/#service=fixed&level=4&region=Canada&year=2025&pinArea=Canada&pinYear=2024). In the 2025 study’s 100+ Mbps series, $83.65 minus $78.74 gives $4.91 more per month. This describes published averages across changing samples. Your own monthly charge always compares with the selected figure.
+
+When a price is missing, a shortcut offers the closest year with a published value in the same area and level. Ties favour the more recent year. Shared links include the study choices and optional pin. Personal charges and service quantities stay out of links and CSV exports.
+
 ## Sources and interpretation
 
 [ISED price studies](https://ised-isde.canada.ca/site/strategic-policy-sector/en/telecommunications-policy) provide 2025 historical and regional prices and a separate 2023 broadband series. See web/data/settings.json for exact URLs. Store nominal CAD in cents. Null means unavailable. We keep the repeated identical Québec entry once and leave the missing Atlantic entry absent in the 100+ GB offer table. The CRTC dial-up reference is separate. Household comparisons simply multiply one month by twelve.
