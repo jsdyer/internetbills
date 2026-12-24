@@ -48,17 +48,36 @@ def parse(key,src,t):
         if not any(i['technology'] for i in rows):raise ValueError('Check fibre plans')
     elif key=='ebox':
         cards=t.split('Choose your Internet plan',1)[1]
+        rental=re.search(r'Prices shown above include the monthly service plan plus an equipment rental of \$([\d.]+)/month',t)
+        if not rental or 'offers are available to new residential customers' not in t:
+            raise ValueError('Check EBOX eligibility and rental')
+        terms_note=f'New residential customers. The price includes ${rental[1]}/mo equipment rental, delivery and installation.'
         for speed,unit,up,terms,price in re.findall(r'(\d+) (Mbps|Gbps) (\d+) Mbps upload (.{0,250}?)Current price \$ ([\d.]+) /month',cards):
             if 'Equipment, delivery and installation included' not in terms: raise ValueError('Check fees')
             d=int(speed)*(1000 if unit=='Gbps' else 1)
             bonus=re.search(r'Get a \$([\d.]+) prepaid card',terms)
-            add(str(d),d,up,price,0,'Equipment, delivery and installation included.'+(' Advertised $'+bonus[1]+' prepaid card excluded from the bill.' if bonus else ''))
+            note=terms_note
+            if bonus:
+                promo=t.partition('Promo : $'+bonus[1]+' prepaid card')[2][:850]
+                dates=re.search(r'Valid from (\w+ \d{1,2}, \d{4}) to (\w+ \d{1,2}, \d{4})',promo)
+                if not dates or not all(term in promo for term in (
+                    'cannot be combined', 'in good standing for 60 days', 'Within 30 days of receipt of the registration email'
+                )):
+                    raise ValueError('Review EBOX card conditions')
+                note+=f' The ${bonus[1]} prepaid card ({dates[1]} to {dates[2]}) is excluded. No other promotions. Keep service in good standing for 60 days and register within 30 days of the email.'
+            add(str(d),d,up,price,0,note)
     elif key=='eastlink':
         install=re.search(r'Professional installation fee of \$([\d.]+) may apply',t)[1]
-        if 'at no additional cost' not in t or 'six months' not in t:raise ValueError('Check eligibility')
+        if not all(term in t for term in (
+            'at no additional cost', 'Discount applied to first billing cycle after set-up',
+            'New customers must not have subscribed to Internet, TV and home phone service within the past six months'
+        )):
+            raise ValueError('Check Eastlink payment and eligibility rules')
         for name,price,promo,saving,n,discount,down,up in re.findall(r'(Internet 350|Gig Internet) \$([\d.]+) /mo \$ ([\d.]+) \$ /mo\* Save \$([\d.]+)/mo for (\d+) months Price includes \$([\d.]+)/mo pre-authorized payment discount\*\* .{0,110}?(\d+) Mbps download, (\d+) Mbps upload',t):
             if cents(price)-cents(promo)!=cents(saving):raise ValueError('Promotion does not reconcile')
-            add(str(down),down,up,price,0,'New customers under the six-month rule. Assumes the $'+discount+' pre-authorized payment discount throughout. Base rates can rise. Uses the asymmetric speed option.',promo=promo,months=n,extra=install)
+            note='New customers with no Eastlink internet, TV or home phone in the past six months. Listed prices include a $'+discount+'/mo discount starting the billing cycle after you set up automatic payments. Base rates can rise. Speeds shown are asymmetric.'
+            add(str(down),down,up,price,0,note,promo=promo,months=n,extra=install)
+            rows[-1]['autopay']=cents(discount)
     else:raise ValueError('Unknown parser')
     validate(rows,src['min'])
     return sorted(rows,key=lambda row:row['download'])
@@ -66,6 +85,8 @@ def parse(key,src,t):
 def validate(rows,minimum):
     if not rows or len(rows)<minimum or len({r['id'] for r in rows})!=len(rows):raise ValueError('Missing or duplicate offers')
     for r in rows:
+        if 'autopay' in r and (type(r['autopay'])!=int or not 0<r['autopay']<=r['price']):
+            raise ValueError('Check automatic payment discount')
         if (not 0<r['upload']<=r['download']<=100000 or r['price']<=0
             or not 0<=r['months']<=120 or (r['intro'] is None)!=(r['months']==0)
             or r['months'] and r['intro']>r['price']):raise ValueError('Check offer units')

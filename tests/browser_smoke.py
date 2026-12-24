@@ -99,9 +99,24 @@ def main():
             assert page.locator('.record').count()>=2
             page.locator('.record button').first.click()
             assert page.locator('#pickA').input_value().startswith('eastlink-')
+            # Exercise the first capture with explicit payment timing even if prices later change.
+            data=json.loads((root/'web/offers/prices.json').read_text())
+            stamp=data['eastlink']['editions'][1]['observed']
+            page.select_option('#cardA select[aria-label="Offer A observation"]','eastlink-940@'+stamp)
+            page.select_option('#Atiming','late')
+            assert '$2,525.00' in page.inner_text('#sumA')
+            page.check('#Aoptional')
+            page.select_option('#Atiming','none')
+            assert '$2,790.00' in page.inner_text('#sumA')
+            with page.expect_download() as dl:
+                page.click('#export')
+            offer=json.loads(dl.value.path().read_text())['offers'][0]
+            assert (offer['monthly'],offer['promo'],offer['setup'])==(125,95,150)
             page.reload()
             page.wait_for_selector('#app:not([hidden])')
             assert page.locator('#pickA').input_value().startswith('eastlink-')
+            assert page.input_value('#Atiming')=='included'
+            assert not page.is_checked('#Aoptional')
             for w in [320,width]:
                 page.set_viewport_size({"width":w,"height":970})
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),w

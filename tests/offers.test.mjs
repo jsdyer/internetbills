@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {bills,toPlan,observations} from '../web/offers/model.mjs'
+import {bills,toPlan,observations,paymentTiming} from '../web/offers/model.mjs'
 const plan={id:'new',name:'Other',price:8000,months:12,intro:4500,setup:3600,equipment:350}
 test('upfront, discount transition and equipment in cents',()=>{
   const b=bills(plan)
@@ -22,4 +22,15 @@ test('archived launch quotes and 24 month totals remain reproducible',()=>{
  const juce=rows.filter(r=>r.id==='juce-110').at(-1)
  assert.equal(bills(juce).at(-1).total,172875)
  for(const r of rows)assert.ok(bills(r).at(-1).total>0)
+})
+test('late or missing autopay stacks with setup and survives Plan Cost export',()=>{
+ const p=Object.freeze({...plan,equipment:0,autopay:500,setup:15000,price:11500,intro:8500})
+ const late=paymentTiming(p,'late'),none=paymentTiming(p,'none')
+ assert.deepEqual([p,late,none].map(r=>bills(r).at(-1).total),[255000,255500,267000])
+ assert.equal(bills(late)[1].charge,8500)
+ assert.equal(bills(none)[12].charge,12000)
+ const [a,b]=toPlan([late,none]).offers
+ assert.deepEqual([a.setup,a.promo,a.monthly,b.setup,b.promo,b.monthly],[155,85,115,150,90,120])
+ assert.throws(()=>paymentTiming(plan,'late'))
+ assert.throws(()=>paymentTiming(p,'unknown'))
 })

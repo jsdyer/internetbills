@@ -3,7 +3,7 @@
     "juce": {"label":"JUCE","url":"https://www.juce.ca/","area":"British Columbia · selected communities","min":4},
     "purple": {"label":"Purple Cow","url":"https://purplecowinternet.com/plans/","area":"NS, PEI and Newfoundland · selected areas","min":4},
     "ebox": {"label":"EBOX","url":"https://www.ebox.ca/en/quebec/residential/internet-packages/","area":"Québec · selected addresses","min":2},
-    "eastlink": {"label":"Eastlink","url":"https://www.eastlink.ca/internet","area":"National page · region not selected","min":2}
+    "eastlink": {"label":"Eastlink","url":"https://www.eastlink.ca/internet-wifi/","area":"National page · region not selected","min":2}
   },
   "docket":"202605809",
   "defaults":["juce-110","juce-80"]

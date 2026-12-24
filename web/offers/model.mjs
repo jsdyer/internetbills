@@ -1,3 +1,13 @@
+// Entered rates already include the discount. A missed first month is a
+// taxable month-one cost, just like setup in the Plan Cost format.
+export function paymentTiming(row,mode='included'){
+  const adjustment=row.autopay
+  if(mode==='included')return {...row}
+  if(!Number.isSafeInteger(adjustment)||adjustment<=0)throw Error('Unknown payment discount.')
+  if(mode==='late')return {...row,setup:row.setup+adjustment}
+  if(mode==='none')return {...row,price:row.price+adjustment,intro:row.months?row.intro+adjustment:row.intro}
+  throw Error('Choose when the discount starts.')
+}
 export function bills(row) {
   const {price,intro,months,setup,equipment}=row
   if(![price,months,setup,equipment,...(months?[intro]:[])].every(n=>Number.isSafeInteger(n)&&n>=0&&n<=10000000)||months>120)throw Error('Enter non-negative prices and a whole number of months up to 120.')

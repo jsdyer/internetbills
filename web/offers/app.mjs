@@ -1,4 +1,4 @@
-import {bills,toPlan,observations} from './model.mjs'
+import {bills,toPlan,observations,paymentTiming} from './model.mjs'
 const $=id=>document.getElementById(id)
 const money=v=>(v/100).toLocaleString('en-CA',{style:'currency',currency:'CAD'})
 const node=(tag,label='',cls='')=>{const n=document.createElement(tag);n.textContent=label;if(cls)n.className=cls;return n}
@@ -13,6 +13,7 @@ const fields=[['price','Regular rate ($)'],['intro','Promo rate ($)'],['months',
 async function start(){
  const [status,data]=await Promise.all(['status.json','prices.json'].map(get))
  const rows=observations(data,Object.keys(data)),all=rows.filter(r=>r.latest&&status.sources.includes(r.key))
+ const observed=r=>r.date.slice(0,16).replace('T',' ')+' UTC'
  const params=new URLSearchParams(location.hash.slice(1))
  const letters=['A','B']
  const find=arg=>rows.find(r=>r.token===arg)||all.find(r=>r.id===arg)
@@ -31,7 +32,7 @@ async function start(){
    const info=node('p','Observed '+r.date.slice(0,10)+' · '+r.download+' ↓ / '+r.upload+' ↑ Mbps'+(r.technology?' · '+r.technology:''),'small')
    if(versions.length>1){
      const dates=node('select');dates.setAttribute('aria-label','Offer '+k+' observation')
-     for(const v of versions)dates.add(new Option(v.date.slice(0,16).replace('T',' ')+' UTC',v.token))
+     for(const v of versions)dates.add(new Option(observed(v),v.token))
      dates.value=r.token;dates.onchange=()=>choose(i,find(dates.value));box.append(dates)
    }
    const sum=node('strong');sum.id='sum'+k
@@ -39,8 +40,18 @@ async function start(){
    const source=node('p',r.note+' ','small');source.append(anchor(r.url,'Provider page'))
    if(data[r.key].pending)source.prepend('Latest check incomplete. Showing an earlier observation. ')
    box.append(info,sum,terms,source)
+   if(r.autopay){
+     const lab=node('label','Automatic payment discount'),timing=node('select')
+     timing.id=k+'timing'
+     timing.add(new Option('From month 1 · listed rates','included'))
+     timing.add(new Option('From month 2 · +'+money(r.autopay)+' once','late'))
+     timing.add(new Option('No autopay · +'+money(r.autopay)+'/mo','none'))
+     timing.onchange=render;lab.append(timing);box.append(lab)
+   }
    const edit=node('details'),grid=node('div','','fields')
-   edit.append(node('summary','Try your own quote'),grid)
+   edit.append(node('summary','Try your own quote'))
+   if(r.autopay)edit.append(node('p','Enter rates with the discount included. Your selection above adjusts them.','small'))
+   edit.append(grid)
    for(const [key,name] of fields){
      const lab=node('label',name),field=node('input')
      field.id=k+key;field.type='number';field.min=0;field.max=key==='months'?120:100000
@@ -66,9 +77,9 @@ async function start(){
      p[key]=Math.round(f.valueAsNumber*(key==='months'?1:100))
    }
    if($(k+'optional')?.checked)p.setup+=r.optional
-   p.custom=fields.some(([key])=>p[key]!== (r[key]??0))
+   p.custom=fields.some(([key])=>p[key]!== (r[key]??0))||!!r.autopay&&$(k+'timing').value!=='included'
    if(p.custom)p.name='Custom '+k+' · '+p.name
-   return p
+   return paymentTiming(p,$(k+'timing')?.value)
  }
  function inspect(){
    const m=Number($('month').value)
@@ -117,13 +128,13 @@ async function start(){
    $('matches').textContent=set.length+' observations · '+new Set(set.map(r=>r.id)).size+' plans'
    for(const r of set){
      const item=node('article','','record row'),text=node('div'),btns=node('div','','actions')
-     text.append(node('h3',r.name),node('small',r.area+' · '+r.date.slice(0,10)+' · '+r.upload+' Mbps upload'))
+     text.append(node('h3',r.name),node('small',r.area+' · '+observed(r)+' · '+r.upload+' Mbps upload'))
      text.append(node('p',(r.months?money(r.intro)+' × '+r.months+' mo → ':'')+money(r.price)+'/mo · '+money(r.setup)+' setup'))
      const detail=r.delta===null?'First observation':r.changed?'Two-year change '+money(r.delta):'Same recorded prices'
      text.append(node('small',detail+' · '+(r.latest&&status.sources.includes(r.key)?'latest checked '+data[r.key].checked.slice(0,10):'earlier offer')+(data[r.key].pending?' · review pending':'')))
      for(const [i,k] of letters.entries()){
        const b=action('Use as '+k,()=>{choose(i,r);$('pick'+k).focus()})
-       b.setAttribute('aria-label','Use '+r.name+' '+r.date.slice(0,10)+' as '+k);btns.append(b)
+       b.setAttribute('aria-label','Use '+r.name+' '+observed(r)+' as '+k);btns.append(b)
      }
      item.append(text,btns);$('records').append(item)
    }
