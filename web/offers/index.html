@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Canadian internet offers and promotion history · Internet Bills</title>
+<meta name="description" content="Compare two years of internet charges month by month, including promotional prices, setup costs and when the discount ends. Browse dated offers from four Canadian providers.">
+<meta name="referrer" content="no-referrer"><link rel="canonical" href="https://coolcode.ca/internetbills/offers/"><link rel="icon" href="../mark.svg"><link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+</head><body data-tool-id="internetbills">
+<a class="skip" href="#main">Skip to comparison</a>
+<nav><a href="../">← Internet Bills</a><a href="#shelf">Offer archive</a><a href="#filing">CRTC file</a></nav>
+<main id="main">
+<header><div><p class="kicker">Home internet / Canada</p><h1>After the promo</h1>
+<p>What will you pay over two years? Compare public prices with each other or try your own quote.</p>
+<small>By Jeffrey Dyer · <a href="/about/#our-commitments">How CoolCode works</a></small></div><img src="../router.svg" alt="" width="245" height="118"></header>
+<p id="status" role="status">Opening the offer archive…</p>
+<div id="app" hidden>
+<p id="jump"><a href="#chart">Compare 24 months</a></p>
+<div class="choices" id="compare"></div>
+<p id="cross" hidden>These offers cover different service areas. Check both addresses with the providers before comparing availability.</p>
+<section class="chart" id="chart"><div class="top"><div><span class="kicker">24 months · before tax</span><h2 id="gap" aria-live="polite"></h2></div>
+<div class="switch"><button id="monthly" aria-pressed="true">Monthly</button><button id="total" aria-pressed="false">Cumulative</button></div></div>
+<div class="legend" id="legend"></div>
+<div class="plot" id="bars" role="group" aria-label="Charges by month. Choose a month for details."></div>
+<div class="ticks"><span>Month 1</span><span>6</span><span>12</span><span>18</span><span>24</span></div>
+<label for="month" class="kicker">Inspect a month</label>
+<input type="range" min="1" max="24" id="month" value="13">
+<output id="inspect" for="month"></output></section>
+<p id="changes"></p>
+<div class="actions"><button id="export">Save Plan Cost file</button><button id="csv">Monthly CSV</button><a href="/plancost/">Open Plan Cost</a><a id="permalink" href="#compare">Link to selected offers</a></div>
+<p class="small">Open the saved comparison in Plan Cost to add taxes, credits and exit fees. Only your downloaded files contain custom amounts. The public link keeps the selected editions and omits edits.</p>
+<section id="shelf"><p class="kicker">Provider pages / observed prices</p><h2>Which offers changed?</h2>
+<p id="editions"></p><div class="actions"><label>Provider<select id="provider"></select></label><label>Minimum download in Mbps<input type="number" id="speed" min="0" step="any" value="0"></label><label><input type="checkbox" id="changed"> Price changes only</label></div>
+<p id="matches" role="status"></p><div id="records"></div>
+</section></div>
+<section id="filing"><p class="kicker">Reporting rules / file 8662-C450-202605809</p><h2>Where are the standardized offers?</h2>
+<p>As of December 24, 2026, the CRTC has suspended the March 10 implementation deadline while it reviews the policy. Its December 18 procedure letter sets February 11, 2027 for interventions and February 22 for replies. Those dates supersede the earlier January timetable.</p>
+<p><a href="https://crtc.gc.ca/eng/archive/2026/2026-238.htm">Policy</a> · <a href="https://crtc.gc.ca/eng/archive/2026/lt261218.htm">Suspension</a> · <a href="https://crtc.gc.ca/eng/archive/2026/lt261218b.htm">Procedure letter</a> · <a href="/crtcfile/?file=202605809">Track in CRTC File</a></p>
+<h3>How to read an observation</h3><p>These are selected public pages checked without an address. Each date marks an observation. A plan may have changed between visits. Earlier ISED baskets are available in <a href="../">Internet Bills</a>. They do not give a past price for a particular offer.</p>
+<p>Speeds are advertised downstream and upstream limits. Typical speeds and latency remain unknown. The model holds published rates constant except for documented promotions. Unlisted extras, taxes, refundable deposits and gifts are excluded. Setup is charged in month one. Prices are in Canadian dollars.</p>
+<p>No account details or addresses are needed. Custom prices stay in this tab unless you download them. <a href="prices.json">Archive data</a> · <a href="https://github.com/jsdyer/internetbills#readme">Methods and coverage</a></p></section>
+</main></body></html>

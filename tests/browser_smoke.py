@@ -78,6 +78,34 @@ def main():
             page.screenshot(path=root / f"browser-checks/{width}.png", full_page=True)
             exercise(page)
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            page.click('a[href="./offers/"]')
+            page.wait_for_selector('#app:not([hidden])')
+            assert page.locator('#bars button').count()==24
+            page.click('#total')
+            page.locator('#bars button').nth(11).click()
+            assert 'Month 12' in page.inner_text('#inspect')
+            page.click('#cardA summary')
+            page.fill('#Aprice','121.47')
+            assert '121.47' in page.inner_text('#termsA')
+            assert '121.47' not in page.url
+            page.fill('#Amonths','125')
+            assert page.is_disabled('#export')
+            page.fill('#Amonths','6')
+            with page.expect_download() as dl:
+                page.click('#export')
+            import json
+            assert json.loads(dl.value.path().read_text())['offers'][0]['monthly']==121.47
+            page.select_option('#provider','eastlink')
+            assert page.locator('.record').count()>=2
+            page.locator('.record button').first.click()
+            assert page.locator('#pickA').input_value().startswith('eastlink-')
+            page.reload()
+            page.wait_for_selector('#app:not([hidden])')
+            assert page.locator('#pickA').input_value().startswith('eastlink-')
+            for w in [320,width]:
+                page.set_viewport_size({"width":w,"height":970})
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),w
+            page.screenshot(path=root / f"browser-checks/offers-{width}.png")
             assert not errors and not foreign, (errors, foreign)
             page.close()
         browser.close()

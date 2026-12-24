@@ -1,0 +1,356 @@
+{
+  "eastlink": {
+    "checked": "2026-12-24T08:18:54+00:00",
+    "editions": [
+      {
+        "observed": "2026-12-24T08:18:54+00:00",
+        "rows": [
+          {
+            "area": "National page · region not selected",
+            "download": 350.0,
+            "equipment": 0,
+            "id": "eastlink-350",
+            "intro": 8500,
+            "latency": null,
+            "months": 12,
+            "note": "New customers under the six-month rule. Assumes the $5 pre-authorized payment discount throughout. Base rates can rise. Uses the asymmetric speed option.",
+            "optional": 15000,
+            "price": 11500,
+            "provider": "Eastlink",
+            "setup": 0,
+            "technology": null,
+            "typical": null,
+            "upload": 10.0
+          },
+          {
+            "area": "National page · region not selected",
+            "download": 940.0,
+            "equipment": 0,
+            "id": "eastlink-940",
+            "intro": 9000,
+            "latency": null,
+            "months": 12,
+            "note": "New customers under the six-month rule. Assumes the $5 pre-authorized payment discount throughout. Base rates can rise. Uses the asymmetric speed option.",
+            "optional": 15000,
+            "price": 12000,
+            "provider": "Eastlink",
+            "setup": 0,
+            "technology": null,
+            "typical": null,
+            "upload": 15.0
+          }
+        ],
+        "sha256": "954dee79de55674051a566d3330db4d40747f38a43820367443be9db3ad55fc5",
+        "url": "https://www.eastlink.ca/internet"
+      }
+    ]
+  },
+  "ebox": {
+    "checked": "2026-12-24T08:18:54+00:00",
+    "editions": [
+      {
+        "observed": "2026-12-24T08:18:54+00:00",
+        "rows": [
+          {
+            "area": "Québec · selected addresses",
+            "download": 150.0,
+            "equipment": 0,
+            "id": "ebox-150",
+            "intro": null,
+            "latency": null,
+            "months": 0,
+            "note": "Equipment, delivery and installation included.",
+            "optional": 0,
+            "price": 5400,
+            "provider": "EBOX",
+            "setup": 0,
+            "technology": null,
+            "typical": null,
+            "upload": 150.0
+          },
+          {
+            "area": "Québec · selected addresses",
+            "download": 500.0,
+            "equipment": 0,
+            "id": "ebox-500",
+            "intro": null,
+            "latency": null,
+            "months": 0,
+            "note": "Equipment, delivery and installation included. Advertised $100 prepaid card excluded from the bill.",
+            "optional": 0,
+            "price": 5900,
+            "provider": "EBOX",
+            "setup": 0,
+            "technology": null,
+            "typical": null,
+            "upload": 500.0
+          },
+          {
+            "area": "Québec · selected addresses",
+            "download": 1000.0,
+            "equipment": 0,
+            "id": "ebox-1000",
+            "intro": null,
+            "latency": null,
+            "months": 0,
+            "note": "Equipment, delivery and installation included. Advertised $100 prepaid card excluded from the bill.",
+            "optional": 0,
+            "price": 6900,
+            "provider": "EBOX",
+            "setup": 0,
+            "technology": null,
+            "typical": null,
+            "upload": 750.0
+          }
+        ],
+        "sha256": "c604aff83422aae39129bbc22733045c4ce46557bdc14699572b16c7ea4cb60b",
+        "url": "https://www.ebox.ca/en/quebec/residential/internet-packages/"
+      }
+    ]
+  },
+  "juce": {
+    "checked": "2026-12-24T08:18:54+00:00",
+    "editions": [
+      {
+        "observed": "2026-12-24T08:18:54+00:00",
+        "rows": [
+          {
+            "area": "British Columbia · selected communities",
+            "download": 25.0,
+            "equipment": 0,
+            "id": "juce-25",
+            "intro": 3995,
+            "latency": null,
+            "months": 12,
+            "note": "Includes activation. The refundable equipment deposit is excluded. Free equipment rental.",
+            "optional": 0,
+            "price": 4995,
+            "provider": "JUCE",
+            "setup": 4995,
+            "technology": null,
+            "typical": null,
+            "upload": 2.5
+          },
+          {
+            "area": "British Columbia · selected communities",
+            "download": 35.0,
+            "equipment": 0,
+            "id": "juce-35",
+            "intro": 4495,
+            "latency": null,
+            "months": 12,
+            "note": "Includes activation. The refundable equipment deposit is excluded. Free equipment rental.",
+            "optional": 0,
+            "price": 5995,
+            "provider": "JUCE",
+            "setup": 4995,
+            "technology": null,
+            "typical": null,
+            "upload": 5.0
+          },
+          {
+            "area": "British Columbia · selected communities",
+            "download": 80.0,
+            "equipment": 0,
+            "id": "juce-80",
+            "intro": 4995,
+            "latency": null,
+            "months": 12,
+            "note": "Includes activation. The refundable equipment deposit is excluded. Free equipment rental.",
+            "optional": 0,
+            "price": 6995,
+            "provider": "JUCE",
+            "setup": 4995,
+            "technology": null,
+            "typical": null,
+            "upload": 8.0
+          },
+          {
+            "area": "British Columbia · selected communities",
+            "download": 110.0,
+            "equipment": 0,
+            "id": "juce-110",
+            "intro": 5995,
+            "latency": null,
+            "months": 12,
+            "note": "Includes activation. The refundable equipment deposit is excluded. Free equipment rental.",
+            "optional": 0,
+            "price": 7995,
+            "provider": "JUCE",
+            "setup": 4995,
+            "technology": null,
+            "typical": null,
+            "upload": 100.0
+          },
+          {
+            "area": "British Columbia · selected communities",
+            "download": 510.0,
+            "equipment": 0,
+            "id": "juce-510",
+            "intro": 7995,
+            "latency": null,
+            "months": 12,
+            "note": "Includes activation. The refundable equipment deposit is excluded. Free equipment rental.",
+            "optional": 0,
+            "price": 10995,
+            "provider": "JUCE",
+            "setup": 4995,
+            "technology": null,
+            "typical": null,
+            "upload": 200.0
+          },
+          {
+            "area": "British Columbia · selected communities",
+            "download": 760.0,
+            "equipment": 0,
+            "id": "juce-760",
+            "intro": 8495,
+            "latency": null,
+            "months": 12,
+            "note": "Includes activation. The refundable equipment deposit is excluded. Free equipment rental.",
+            "optional": 0,
+            "price": 11995,
+            "provider": "JUCE",
+            "setup": 4995,
+            "technology": null,
+            "typical": null,
+            "upload": 200.0
+          },
+          {
+            "area": "British Columbia · selected communities",
+            "download": 1000.0,
+            "equipment": 0,
+            "id": "juce-1000",
+            "intro": 8995,
+            "latency": null,
+            "months": 12,
+            "note": "Includes activation. The refundable equipment deposit is excluded. Free equipment rental.",
+            "optional": 0,
+            "price": 12495,
+            "provider": "JUCE",
+            "setup": 4995,
+            "technology": null,
+            "typical": null,
+            "upload": 200.0
+          }
+        ],
+        "sha256": "c431009b33a587a6a92da04fb62ff0517d53bf008f512ac3446c3110797d98da",
+        "url": "https://www.juce.ca/"
+      }
+    ]
+  },
+  "purple": {
+    "checked": "2026-12-24T08:18:55+00:00",
+    "editions": [
+      {
+        "observed": "2026-12-24T08:18:55+00:00",
+        "rows": [
+          {
+            "area": "NS, PEI and Newfoundland · selected areas",
+            "download": 100.0,
+            "equipment": 0,
+            "id": "purple-100",
+            "intro": null,
+            "latency": null,
+            "months": 0,
+            "note": "Includes router and the one-time shipping and provisioning charge.",
+            "optional": 0,
+            "price": 6000,
+            "provider": "Purple Cow",
+            "setup": 5500,
+            "technology": null,
+            "typical": null,
+            "upload": 10.0
+          },
+          {
+            "area": "NS, PEI and Newfoundland · selected areas",
+            "download": 300.0,
+            "equipment": 0,
+            "id": "purple-300",
+            "intro": null,
+            "latency": null,
+            "months": 0,
+            "note": "Includes router and the one-time shipping and provisioning charge.",
+            "optional": 0,
+            "price": 8000,
+            "provider": "Purple Cow",
+            "setup": 5500,
+            "technology": null,
+            "typical": null,
+            "upload": 10.0
+          },
+          {
+            "area": "NS, PEI and Newfoundland · selected areas",
+            "download": 1000.0,
+            "equipment": 0,
+            "id": "purple-1000",
+            "intro": null,
+            "latency": null,
+            "months": 0,
+            "note": "Includes router and the one-time shipping and provisioning charge.",
+            "optional": 0,
+            "price": 9900,
+            "provider": "Purple Cow",
+            "setup": 5500,
+            "technology": null,
+            "typical": null,
+            "upload": 15.0
+          },
+          {
+            "area": "Nova Scotia · Fairview and Fairmount",
+            "download": 2000.0,
+            "equipment": 0,
+            "id": "purple-2000",
+            "intro": null,
+            "latency": null,
+            "months": 0,
+            "note": "Fibre availability is street specific. Router, setup and installation included.",
+            "optional": 0,
+            "price": 6000,
+            "provider": "Purple Cow",
+            "setup": 0,
+            "technology": "Fibre",
+            "typical": null,
+            "upload": 2000.0
+          },
+          {
+            "area": "Nova Scotia · Fairview and Fairmount",
+            "download": 4000.0,
+            "equipment": 0,
+            "id": "purple-4000",
+            "intro": null,
+            "latency": null,
+            "months": 0,
+            "note": "Fibre availability is street specific. Router, setup and installation included.",
+            "optional": 0,
+            "price": 7900,
+            "provider": "Purple Cow",
+            "setup": 0,
+            "technology": "Fibre",
+            "typical": null,
+            "upload": 4000.0
+          },
+          {
+            "area": "Nova Scotia · Fairview and Fairmount",
+            "download": 8000.0,
+            "equipment": 0,
+            "id": "purple-8000",
+            "intro": null,
+            "latency": null,
+            "months": 0,
+            "note": "Fibre availability is street specific. Router, setup and installation included.",
+            "optional": 0,
+            "price": 9900,
+            "provider": "Purple Cow",
+            "setup": 0,
+            "technology": "Fibre",
+            "typical": null,
+            "upload": 8000.0
+          }
+        ],
+        "sha256": "2978d304758dfebdf2ed114a7af59e346ce8697de9c984c3bd3763c1f99445e8",
+        "url": "https://purplecowinternet.com/plans/"
+      }
+    ]
+  }
+}

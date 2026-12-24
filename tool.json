@@ -1,7 +1,7 @@
 {
   "id": "internetbills",
   "title": "Internet Bills",
-  "description": "Compare your home internet or mobile bill with Canadian price studies. Explore what different speeds and data allowances cost across regions and years.",
+  "description": "Compare Canadian internet and mobile price studies. Explore dated internet offers and see how setup fees and expiring promotions affect a two-year bill.",
   "category": "money",
   "tags": [
     "Canada",
@@ -12,7 +12,12 @@
     "internet",
     "bills",
     "ISED",
-    "history"
+    "history",
+    "internet promotions",
+    "equipment fees",
+    "CRTC",
+    "internet plan history",
+    "ISP offers"
   ],
   "icon": "chart-no-axes-combined",
   "url": "/internetbills/",
@@ -20,7 +25,7 @@
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "reference",
-    "detail": "Innovation, Science and Economic Development Canada, historical telecommunications price comparisons and regional service baskets."
+    "mode": "snapshot",
+    "detail": "Reviewed ISED price studies and separately dated public offers from selected Canadian providers. Personal quote calculations stay in the browser."
   }
 }

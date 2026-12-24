@@ -3,7 +3,7 @@
 Compare your home internet or mobile bill with Canadian price studies. Explore what different speeds and data allowances cost across regions and years.
 
 <!-- coolcode:guide -->
-Compare your bill with a Canadian study price. Pick a speed or mobile data level and select a year or area in the charts. The earlier study includes broadband back to 2008 and three northern cities in 2023.
+Try After the promo and move from month 12 to 13 to see a discount expire. Compare dated offers, then check the separate ISED study prices by year and region. Broadband history goes back to 2008.
 <!-- /coolcode:guide -->
 
 ## Compare public prices
@@ -18,7 +18,19 @@ When a price is missing, a shortcut offers the closest year with a published val
 
 [ISED price studies](https://ised-isde.canada.ca/site/strategic-policy-sector/en/telecommunications-policy) provide 2025 historical and regional prices and a separate 2023 broadband series. See web/data/settings.json for exact URLs. Store nominal CAD in cents. Null means unavailable. We keep the repeated identical Québec entry once and leave the missing Atlantic entry absent in the 100+ GB offer table. The CRTC dial-up reference is separate. Household comparisons simply multiply one month by twelve.
 
+## [After the promo](https://coolcode.ca/internetbills/offers/)
+
+The first observation on December 24, 2026 includes 18 offers across four public pages. JUCE lists B.C. communities. Purple Cow lists Atlantic service and a smaller fibre footprint. EBOX advertises Québec plans. Eastlink shows options before region selection. An advertised offer gives no guarantee of eligibility. Price sheets and annual averages are independent. CRTC policy and procedural notes link to the December letters and require review as decisions arrive.
+
+Try the 110 Mbps JUCE observation at launch. The first 12 months at $59.95 and the next 12 at $79.95 plus $49.95 activation total $1,728.75 before tax. Change the price in either card to test another quote. Download both as a version 1 file, then use **Import** in [Plan Cost](https://coolcode.ca/plancost/). No personal quote goes into storage or a shared URL. The CSV is the visitor’s private monthly calculation.
+
 ## Expand or customize
+
+Run `python3 -m pip install -r requirements.txt` for collection and tests. Set the public pages, regions, accepted minimums and initial selections in `offers.json`. Add a parser in `scripts/offers.py` for a new layout. Preserve stable plan identifiers and prior units. Store money in cents, including setup, monthly equipment and promotional and regular rates. Use null where typical speed, latency or access technology has not been verified. Confirm a withdrawal before accepting the exact missing IDs in that source’s `reviewed_removals` array, then remove the override after the accepted run.
+
+Run `python3 scripts/offers.py` or use the offers.yml dispatch. The Tuesday and Friday checks retain validated price and fee changes with the original provider URL, observation timestamp and source hash in web/offers/prices.json. Insufficient or ambiguous data retain the last validated observations with a review flag. If every source fails the job fails without replacing the archive. status.json gives the earliest last successful check among tracked pages. The first capture is a baseline, with no inferred changes before then. Review any coverage or terms changes before adapting the parser.
+
+## Annual studies
 
 Install beautifulsoup4 and lxml for imports only. Run `python3 scripts/import_prices.py` or add `--folder DIRECTORY` containing ised2025 and ised2023 HTML. Inspect source notes, headings, row counts, market definitions and example prices before extending the importer and settings. Keep prior series distinct. Annual additions require editorial review.
 
