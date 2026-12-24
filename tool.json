@@ -26,6 +26,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
+    "cadence": "Offer checks twice weekly. Price studies reviewed by edition.",
     "detail": "Reviewed ISED price studies and separately dated public offers from selected Canadian providers. Personal quote calculations stay in the browser."
   }
 }
