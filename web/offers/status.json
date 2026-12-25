@@ -1,14 +1,12 @@
 {
-  "attempted": "2026-12-25T21:24:22+00:00",
-  "checked_at": "2026-12-24T08:39:55+00:00",
+  "attempted": "2026-12-25T23:26:20+00:00",
+  "checked_at": "2026-12-25T23:26:15+00:00",
   "count": 18,
   "defaults": [
     "juce-110",
     "juce-80"
   ],
-  "pending": [
-    "eastlink"
-  ],
+  "pending": [],
   "sources": [
     "juce",
     "purple",
