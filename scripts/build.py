@@ -6,12 +6,15 @@ from pathlib import Path
 import re
 import shutil
 import tempfile
+import sys
 from urllib.parse import urlsplit
 
 from navigation import finish_navigation
 from search_metadata import add_search_metadata
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
 
@@ -97,6 +100,7 @@ def render_page(page, tool, asset_prefix):
 
 
 def build(root=ROOT):
+    from merged.plancost.scripts.views import publish_calculator
     tool = metadata(root)
     output = root / "dist"
     if output.is_symlink():
@@ -128,6 +132,7 @@ def build(root=ROOT):
                           url=f'{tool["url"]}{entry["slug"]}/')
             body = render_page(definition.read_text(encoding="utf-8"), preset, "../")
             (directory / "index.html").write_text(body, encoding="utf-8")
+        publish_calculator(stage, tool, is_coolcode(tool))
         if is_coolcode(tool):
             finish_navigation(stage)
         (stage / ".nojekyll").touch()

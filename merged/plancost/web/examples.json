@@ -1,0 +1,4 @@
+[
+  {"slug":"internet-promotion","title":"Internet Promotion Cost Calculator","description":"Is switching internet providers still cheaper after the discount ends? Compare your first bill, regular price and total savings over different terms.","months":24,"offers":[{"name":"Keep current internet","monthly":75},{"name":"Switch internet plans","monthly":85,"promo":55,"promoMonths":12,"setup":65,"credit":50}]},
+  {"slug":"mobile-device-financing","title":"Mobile Device Financing vs BYOD Calculator","description":"Compare bringing your own phone with a lower advertised plan price plus monthly device payments.","months":24,"offers":[{"name":"Bring your own phone","monthly":50},{"name":"Finance a device","monthly":42,"equipment":18,"equipmentMonths":24,"setup":60,"credit":60,"endCharge":120}]}
+]

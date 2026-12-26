@@ -114,6 +114,29 @@ class BuildTests(unittest.TestCase):
         self.assertIn('referrerpolicy="no-referrer"', (out / "index.html").read_text())
         self.assertNotIn("tool-finder.js", (out.parent / "index.html").read_text())
 
+    def test_plancost_preserves_routes_and_independent_stats(self):
+        build(self.root)
+        out = self.root / 'dist'
+        for link in ('./offers/', './plancost/', './plancost/phone-deal/'):
+            self.assertIn('href="' + link + '"', (out / 'index.html').read_text())
+        for route in ('', 'internet-promotion/', 'mobile-device-financing/', 'phone-deal/'):
+            html = (out / 'plancost' / route / 'index.html').read_text()
+            self.assertIn('rel="canonical" href="https://coolcode.ca/internetbills/plancost/' + route + '"', html)
+            self.assertEqual(html.count('rel="canonical"'), 1)
+            self.assertIn('data-tool-id="plancost"', html)
+            self.assertIn('https://github.com/jsdyer/internetbills/tree/main/merged/plancost', html)
+            self.assertEqual(html.count('/assets/tool-metrics.js'), 1)
+            self.assertNotIn('{{', html)
+            self.assertNotIn('ASSET_BASE', html)
+        self.assertFalse((out / 'plancost/scripts').exists())
+        self.assertFalse((out / 'plancost/tests').exists())
+        offers = (out / 'offers/index.html').read_text()
+        self.assertEqual(offers.count('/assets/tool-metrics.js'), 1)
+        self.assertIn('<template id="plan-template">', offers)
+        self.assertNotIn('<iframe', offers)
+        self.assertNotIn('RESULT_HEAD', offers)
+        self.assertNotIn('data-tool-id="plancost"', offers)
+
     def test_url_matches_tool_id(self):
         self.edit(url="/different/")
         with self.assertRaises(ValueError): metadata(self.root)

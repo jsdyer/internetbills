@@ -2,6 +2,9 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import threading
+import os
+import subprocess
+import sys
 from playwright.sync_api import sync_playwright
 
 root = Path(__file__).resolve().parents[1]
@@ -57,14 +60,16 @@ def main():
         ("127.0.0.1", 0), partial(Quiet, directory=root / "dist")
     ) as server, sync_playwright() as p:
         threading.Thread(target=server.serve_forever, daemon=True).start()
-        browser = p.chromium.launch()
+        browser = p.chromium.launch(executable_path=os.environ.get("CHROME_BIN"))
         for width in [1280, 360]:
             page = browser.new_page(viewport={"width": width, "height": 900})
             errors = []
             foreign = []
+            requests = []
             page.on("pageerror", lambda e: errors.append(str(e)))
 
             def route(req):
+                requests.append(req.request.url)
                 if req.request.url.startswith("http://127.0.0.1:"):
                     req.continue_()
                 else:
@@ -89,12 +94,46 @@ def main():
             assert '121.47' in page.inner_text('#termsA')
             assert '121.47' not in page.url
             page.fill('#Amonths','125')
-            assert page.is_disabled('#export')
+            assert page.is_disabled('#export') and page.is_disabled('#open-plan')
             page.fill('#Amonths','6')
             with page.expect_download() as dl:
                 page.click('#export')
             import json
             assert json.loads(dl.value.path().read_text())['offers'][0]['monthly']==121.47
+            # Private one-click handoff uses only a local JS module and its stylesheet.
+            assert not any('/plancost/' in path for path in requests)
+            public = page.url
+            before = len(requests)
+            page.click('#open-plan')
+            inline = page.locator('#calculator')
+            assert inline.locator('#monthly0').input_value()=='121.47'
+            assert inline.locator('#promoMonths0').input_value()=='6'
+            assert 'From After the promo' in inline.locator('#kind').text_content()
+            inline.locator('#offers summary').first.click()
+            inline.locator('#tax0').fill('12.345')
+            inline.locator('#add').click()
+            assert inline.locator('#ranked li').count()==3
+            inline.locator('a[href="#prices"]').click()
+            assert page.url==public
+            assert not page.evaluate('localStorage.length || sessionStorage.length')
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            assert page.locator('iframe').count()==0
+            assert all(path.endswith(('.css','.mjs')) for path in requests[before:]),requests[before:]
+            assert all('121.47' not in path and '12.345' not in path for path in requests)
+            page.screenshot(path=root / f"browser-checks/inline-{width}.png")
+            page.click('#back-to-offers')
+            page.fill('#Aprice','122.48')
+            page.click('#open-plan')
+            assert page.is_visible('#plan-stale')
+            assert inline.locator('#monthly0').input_value()=='121.47'
+            assert inline.locator('#tax0').input_value()=='12.345'
+            page.click('#replace-plan')
+            page.wait_for_selector('#plan-stale',state='hidden',timeout=4000)
+            assert inline.locator('#monthly0').input_value()=='122.48'
+            assert inline.locator('#tax0').input_value()=='0'
+            assert not page.is_visible('#plan-stale')
+            inline.locator('#save').click()
+            page.click('#back-to-offers')
             page.select_option('#provider','eastlink')
             assert page.locator('.record').count()>=2
             page.locator('.record button').first.click()
@@ -121,10 +160,17 @@ def main():
                 page.set_viewport_size({"width":w,"height":970})
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),w
             page.screenshot(path=root / f"browser-checks/offers-{width}.png")
+            page.click('a[href="../plancost/"]')
+            page.wait_for_selector('#load')
+            page.click('#load')
+            assert page.input_value('#monthly0')=='122.48'
+            page.click('#forget')
+            assert not page.evaluate('localStorage.length')
             assert not errors and not foreign, (errors, foreign)
             page.close()
         browser.close()
         server.shutdown()
+    subprocess.run([sys.executable, str(root / 'merged/plancost/tests/browser_smoke.py')], check=True)
 
 
 if __name__ == "__main__":

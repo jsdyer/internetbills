@@ -1,7 +1,7 @@
 {
   "id": "internetbills",
   "title": "Internet Bills",
-  "description": "Compare Canadian internet and mobile price studies. Explore dated internet offers and see how setup fees and expiring promotions affect a two-year bill.",
+  "description": "Compare Canadian internet and mobile prices, check when a promotion stops saving money or weigh a phone buyout against keeping your plan.",
   "category": "money",
   "tags": [
     "Canada",
@@ -17,7 +17,19 @@
     "equipment fees",
     "CRTC",
     "internet plan history",
-    "ISP offers"
+    "ISP offers",
+    "Plan Cost",
+    "mobile plans",
+    "promotions",
+    "bill credits",
+    "break-even",
+    "calculator",
+    "BYOD",
+    "device return",
+    "phone financing",
+    "store card",
+    "phone buyout",
+    "Boxing Day"
   ],
   "icon": "chart-no-axes-combined",
   "url": "/internetbills/",

@@ -1,0 +1,68 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{TITLE}} · CoolCode</title><meta name="description" content="{{DESCRIPTION}}"><link rel="stylesheet" href="ASSET_BASEstyle.css"><script type="module" src="ASSET_BASEapp.mjs"></script>{{VISIT_COUNTER}}</head>
+<body data-tool-id="{{TOOL_ID}}" data-example="EXAMPLE_SLUG"><a class="skip" href="#main">Skip to calculator</a><header><a href="ASSET_BASE../">← Internet Bills</a><a href="ASSET_BASE../offers/">Compare dated offers</a><span>Household costs · CAD</span></header>
+<main id="main">
+<div class="mast">
+  <h1>{{TITLE}}</h1>
+  <p class="lead">{{DESCRIPTION}}</p>
+  <p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
+  <a class="phone-entry" href="ASSET_BASEphone-deal/">Phone offer? Compare buying, keeping or returning it →</a>
+</div>
+<!-- calculator-start -->
+<form id="form" autocomplete="off">
+<section class="workspace" aria-label="Comparison">
+  <div class="term">
+    <label for="months">Months to compare</label>
+    <input id="months" type="number" inputmode="numeric" min="1" max="120" required>
+    <span id="terms" hidden>
+      <button type="button">12</button> <button type="button">24</button>
+      <button type="button">36</button> <button type="button">48</button>
+    </span>
+    <a href="#prices">Edit prices ↓</a>
+  </div>
+  <div class="result">
+    <div class="summary">
+      <small id="kind">Illustrative comparison</small>
+      <h2 id="headline" aria-live="polite">RESULT_HEAD</h2>
+      <p id="totals">RESULT_COSTS</p>
+      <p id="break">RESULT_BREAK</p>
+      <p id="jump" hidden><a href="#changes">See when bills change ↓</a></p>
+    </div>
+    <div id="signal" hidden>
+      <label for="reader">Cumulative savings by month</label>
+      <div class="key" aria-hidden="true"><span id="key"></span><span id="base-key"></span></div>
+      <div id="chart" class="chart" aria-hidden="true">
+        <div id="bars"></div><i id="marker"></i>
+      </div>
+      <div class="slider" id="slider">
+        <span>1</span><input id="reader" type="range" min="1" step="1"><span id="last"></span>
+      </div>
+      <strong id="difference"></strong>
+      <div id="charges"></div>
+    </div>
+  </div>
+</section>
+  <div id="prices"><h2>Plan prices</h2><button type="button" id="fresh" hidden>Clear example prices and fees</button><a href="#headline">See updated totals ↑</a></div>
+  <p>Offer A is the baseline. Compare it with B or add more quotes. Check fees, credits and tax under each offer. Set promotional months to zero for a flat rate. If you change the term, check the equipment months and any final buyout.</p>
+  <div id="offers" class="grid"></div>
+  <div class="actions">
+    <button type="button" id="add">Add another offer</button>
+    <button type="submit">Compare plans</button>
+    <button type="button" id="save">Save comparison on this device</button>
+  </div>
+</form><p role="status" id="status"></p>
+<section id="ranking" class="surface" hidden><h2>All offers, lowest total first</h2><ol id="ranked"></ol></section>
+<section id="changes" class="surface" hidden>
+<h2>When do the bills change?</h2>
+<p id="pair"></p>
+<table class="timeline"><thead><tr><th scope="col">Month</th><th scope="col">A bill</th><th scope="col" id="other">B bill</th><th scope="col">Cheaper so far</th></tr></thead><tbody id="periods"></tbody></table>
+<p class="muted">Each bill is per month. Savings include every bill through the last month in that row. A new row starts when a bill changes or the running lead changes.</p>
+<p id="target"></p><a href="#months">Change the term or prices ↑</a>
+</section>
+<details><summary>Monthly bills and cumulative costs</summary><div class="scroll"><table><thead><tr><th>Month</th><th>Offer A bill</th><th id="alternate-bill">Offer B bill</th><th>A to date</th><th id="alternate-total">B to date</th></tr></thead><tbody id="bills"></tbody></table></div><button type="button" id="csv">Download monthly CSV</button></details>
+<div id="saved" hidden><button id="load">Load saved comparison</button> <button id="forget">Delete saved comparison</button></div>
+<details><summary>Export or import offer terms</summary><button type="button" id="export-terms">Download comparison JSON</button><label for="import-terms">Load a saved comparison from this device</label><input id="import-terms" type="file" accept=".json,application/json"></details>
+<!-- calculator-end -->
+<h2>Try a comparison</h2><nav>EXAMPLE_LINKS</nav>
+<h2>Before you switch providers</h2>
+<p><a href="https://coolcode.ca/ispreportcard/">ISP Report Card</a> · Compare provider support for IPv6 and other internet standards. <a href="https://coolcode.ca/ccts-ledger/">CCTS Ledger</a> · Compare published telecom complaints. Larger providers may have more complaints simply because they serve more customers.</p>
+<details><summary>How totals and break-even work</summary><p>Service returns to the regular price after the promotion. Equipment stops after its entered term. Setup and exit costs enter month one. An optional buyout enters the last comparison month. For a financed device, include any balance you would actually owe if ending early.</p><p>Enter service and equipment before tax, or use tax-inclusive amounts with a zero tax rate. The calculator rounds each bill’s tax to the nearest cent. Credits and exit costs are entered after tax. A credit larger than the bill is carried as savings in the comparison. Break-even compares Offer A with the lowest-total-cost alternative and shows when that alternative keeps a cumulative lead through the final month. The monthly table compares that pair. CSV includes every offer in entry order.</p><p>Your offers stay in this browser. Saving is optional. The shared CoolCode counter receives the tool ID.</p></details><noscript>Enable JavaScript to edit the example and recalculate.</noscript></main><footer><a href="{{SOURCE_URL}}">Source and instructions</a>{{ISSUE_LINK}}</footer></body></html>

@@ -15,7 +15,11 @@
     <img src="./router.svg" width="382" height="176" alt="">
   </div>
   <p>Compare your internet or mobile bill with Canadian study prices. Check how rates varied by year, area and service level.</p>{{COMMITMENTS}}
-  <p><a href="./offers/"><strong>After the promo →</strong> Compare provider prices month by month and browse the offer archive.</a></p>
+  <nav class="paths" aria-label="Compare plans and offers">
+    <a href="./offers/">After the promo <span>Browse dated offers</span></a>
+    <a href="./plancost/">Plan Cost <span>Compare up to 10 quotes</span></a>
+    <a href="./plancost/phone-deal/">Phone deal <span>Buy, finance or return</span></a>
+  </nav>
 </div>
 <p id="loading" role="status">Opening the local records…</p>
 <noscript>Enable JavaScript to explore the data or follow the source links below.</noscript>
@@ -81,5 +85,5 @@
 <!-- common-use-links -->
 <section id="sources"><h2>Sources and method</h2><p>We transcribed ISED’s <a id="newSource">2025 price study</a> (Appendix B, historical and available prices) and <a id="oldSource">2023 study</a> (Appendix 2 and the three northern cities). Select a year above for its table link. Prices are nominal Canadian dollars per month. A dash means no price was published. Study samples cannot establish what you could order at your address.</p>
 <p>The Canada row uses the published national figure. Regional labels follow the tables and represent sampled markets. Providers, promotions, weights, service definitions and geography change. We keep each edition separate. CSV files contain the historical table for the selected level and leave unavailable cells blank.</p><p>CoolCode counts aggregate visits. Searches and calculations run in this browser. Following a source link opens that publisher’s site.</p>
-<nav class="row gap" aria-label="Related tools"><a href="/plancost/">Plan Cost</a><a href="/broadbandatlas/">Broadband Atlas</a><a href="/ispreportcard/">ISP Report Card</a><a href="/ccts-ledger/">CCTS Ledger</a><a href="/slowweb/">Slow Web</a></nav></section></main>
+<nav class="row gap" aria-label="Related tools"><a href="/broadbandatlas/">Broadband Atlas</a><a href="/ispreportcard/">ISP Report Card</a><a href="/ccts-ledger/">CCTS Ledger</a><a href="/slowweb/">Slow Web</a></nav></section></main>
 <footer>By Jeffrey Dyer · <a href="https://coolcode.ca/">CoolCode.ca</a><a href="{{SOURCE_URL}}/tree/main/web/data">Download data</a></footer></body></html>

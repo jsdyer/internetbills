@@ -192,3 +192,14 @@ button.hbar.picked i { background:#a94819 }
   .hbar { min-height:0; break-inside:avoid }
   button.hbar.picked { border-color:black; font-weight:bold }
 }
+
+.paths{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.8rem}
+.paths a{flex:1 1 auto;min-width:0;padding:.55rem .75rem;border-radius:.6rem;border:1px solid #628e96;background:#ffffffa6;font-weight:760;text-decoration:none}
+.paths a span{display:block;font-weight:500;color:var(--ink);font-size:.87rem}
+.paths a:hover,.paths a:focus-visible{background:#fff;border-color:var(--ink);text-decoration:underline}
+@media (max-width:540px){
+ .paths{display:grid;grid-template-columns:1fr}
+ .paths a{display:flex;justify-content:space-between;gap:.4rem;align-items:center;font-size:.91rem}
+ .paths a span{font-size:.81rem;text-align:right}
+}
+@media print{.paths{display:none}}

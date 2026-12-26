@@ -7,7 +7,7 @@
 <script type="module" src="app.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 </head><body data-tool-id="internetbills">
 <a class="skip" href="#main">Skip to comparison</a>
-<nav><a href="../">← Internet Bills</a><a href="#shelf">Offer archive</a><a href="#filing">CRTC file</a></nav>
+<nav><a href="../">← Internet Bills</a><a href="#shelf">Offer archive</a><a href="../plancost/">Plan Cost</a><a href="#filing">CRTC file</a></nav>
 <main id="main">
 <header><div><p class="kicker">Home internet / Canada</p><h1>After the promo</h1>
 <p>What will you pay over two years? Compare public prices with each other or try your own quote.</p>
@@ -26,8 +26,19 @@
 <input type="range" min="1" max="24" id="month" value="13">
 <output id="inspect" for="month"></output></section>
 <p id="changes"></p>
-<div class="actions"><button id="export">Save Plan Cost file</button><button id="csv">Monthly CSV</button><a href="/plancost/">Open Plan Cost</a><a id="permalink" href="#compare">Link to selected offers</a></div>
-<p class="small">Open the saved comparison in Plan Cost to add taxes, credits and exit fees. Only your downloaded files contain custom amounts. The public link keeps the selected editions and omits edits.</p>
+<div class="actions"><button id="open-plan" aria-controls="plan-panel" aria-expanded="false">Compare these in Plan Cost</button><button id="export">Save Plan Cost file</button><button id="csv">Monthly CSV</button><a id="permalink" href="#compare">Link to selected offers</a></div>
+<p class="small">Add taxes, credits or more quotes here in Plan Cost. Your edits stay in this tab unless you save them. The public link includes only the selected offer editions.</p>
+<p id="plan-error" role="alert"></p>
+<section id="plan-panel" aria-labelledby="plan-title" hidden>
+  <div class="top"><h2 id="plan-title" tabindex="-1">Plan Cost</h2><button id="back-to-offers">Back to offers ↑</button></div>
+  <p>Start with the two offers above. Changes here stay separate. Check equipment months if you extend the term.</p>
+  <div id="plan-stale" hidden>
+    <p role="status">The offers above have changed. Keep working below or replace this comparison, including any edits.</p>
+    <button id="replace-plan">Replace comparison with updated offers</button>
+  </div>
+  <div id="calculator"></div>
+</section>
+<template id="plan-template"><link rel="stylesheet" href="../plancost/style.css"><!-- calculator-form --></template>
 <section id="shelf"><p class="kicker">Provider pages / observed prices</p><h2>Which offers changed?</h2>
 <p id="editions"></p><div class="actions"><label>Provider<select id="provider"></select></label><label>Minimum download in Mbps<input type="number" id="speed" min="0" step="any" value="0"></label><label><input type="checkbox" id="changed"> Price changes only</label></div>
 <p id="matches" role="status"></p><div id="records"></div>

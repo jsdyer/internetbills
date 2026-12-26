@@ -19,6 +19,46 @@ async function start(){
  const find=arg=>rows.find(r=>r.token===arg)||all.find(r=>r.id===arg)
  const pair=letters.map((k,i)=>find(params.get(k))||find(status.defaults[i])||all[i]||all[0])
  let mode='charge',plans,series
+ // Mount only on demand. A snapshot keeps changes to either comparison separate.
+ let snapshot,mountCalculator
+ const panel=$('plan-panel'),openPlan=$('open-plan')
+ const draftKey=()=>JSON.stringify([pair.map(r=>r.token),toPlan(plans)])
+ function syncPlan(){
+   openPlan.disabled=$('replace-plan').disabled=!series
+   $('plan-stale').hidden=!snapshot||!series||draftKey()===snapshot
+ }
+ async function showPlan(replace=false){
+   if(!series)return
+   $('plan-error').textContent=''
+   try{
+     if(!snapshot||replace){
+       mountCalculator??=(await import('../plancost/calculator.mjs')).mountCalculator
+       if(!series)return
+       const fragment=document.createElement('div')
+       fragment.id='calculator'
+       const scope=fragment.attachShadow({mode:'open'})
+       scope.append($('plan-template').content.cloneNode(true))
+       mountCalculator(scope,toPlan(plans))
+       $('calculator').replaceWith(fragment)
+       snapshot=draftKey()
+       syncPlan()
+     }
+     panel.hidden=false
+     openPlan.setAttribute('aria-expanded','true')
+     openPlan.textContent='Return to Plan Cost'
+     $('plan-title').focus({preventScroll:true})
+     panel.scrollIntoView({block:'start'})
+   }catch{
+     $('plan-error').textContent='Could not open the calculator. Save the Plan Cost file and import it on the separate Plan Cost page.'
+   }
+ }
+ openPlan.onclick=()=>showPlan()
+ $('replace-plan').onclick=()=>showPlan(true)
+ $('back-to-offers').onclick=()=>{
+   panel.hidden=true
+   openPlan.setAttribute('aria-expanded','false')
+   $('pickA').focus()
+ }
  function choose(i,r){
    pair[i]=r
    const k=letters[i],box=node('div','','choice'),sel=node('select')
@@ -97,9 +137,9 @@ async function start(){
    catch(err){
      $('jump').firstElementChild.textContent='Compare 24 months';series=null;$('gap').textContent=err.message
      for(const id of ['legend','changes','bars','inspect','sumA','sumB','termsA','termsB'])$(id).replaceChildren()
-     $('csv').disabled=$('export').disabled=true;return
+     $('csv').disabled=$('export').disabled=true;syncPlan();return
    }
-   $('csv').disabled=$('export').disabled=false
+   $('csv').disabled=$('export').disabled=false;syncPlan()
    $('legend').replaceChildren()
    for(const [i,k] of letters.entries()){
      const p=plans[i],total=series[i][23].total

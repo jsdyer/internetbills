@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{{DESCRIPTION}}"><meta name="theme-color" content="#152750">
+<title>{{TITLE}} · CoolCode</title>
+<link rel="stylesheet" href="../phone.css">
+<script type="module" src="../phone-ui.mjs"></script>{{VISIT_COUNTER}}
+</head>
+<body data-tool-id="{{TOOL_ID}}">
+<a class="skip" href="#quote">Skip to offer</a>
+<header><a href="../">← Plan Cost</a><a href="#bench">Canadian price study</a><a href="#method">Math</a></header>
+<main data-no-coolcode-discovery>
+<div class="mast">
+  <span>Canada &nbsp; / &nbsp; Mobile plans</span>
+  <h1>What does that phone really cost?</h1>
+  <p>Compare the same phone on your old plan and a carrier offer. See what happens if you return it or keep it.</p>
+  <p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
+</div>
+<noscript><style>.desk{display:none}</style><p>{{EXAMPLE}} Enable JavaScript to change the numbers.</p></noscript>
+<div class="desk">
+<form id="quote" autocomplete="off">
+  <div class="row"><h2>Your offer</h2><button type="reset">Reset example</button></div>
+  <p>Use Canadian dollars, including tax. Enter zero for any cost that doesn’t apply. Your figures stay in this tab. <a href="#results">See results ↓</a></p>
+  <fieldset><legend>01 &nbsp; Keep your plan</legend>
+    <div><!-- field current --></div><div><!-- field retail --></div>
+  </fieldset>
+  <fieldset><legend>02 &nbsp; Take the carrier offer</legend>
+    <div><!-- field plan --></div><div><!-- field device --></div>
+    <div><!-- field oneoff --></div><div><!-- field buyout --></div>
+    <div><!-- field months --></div><div><!-- field resale --></div>
+  </fieldset>
+  <label class="optional"><input type="checkbox" id="offer-return" checked> I can return the phone instead of paying the buyout</label>
+  <p>Enter payments after monthly credits. Include any tax charged upfront only once. Use the same phone condition and storage size.</p>
+  <fieldset><legend>03 &nbsp; Value the store card</legend>
+    <div><!-- field gift --></div>
+    <div class="adjust"><output id="usage" for="use"></output><!-- field use --></div>
+  </fieldset>
+  <div class="row"><button type="button" id="ignore">Ignore the card</button><button type="button" id="full">Use it all</button></div>
+  <p>Count only spending you would have made anyway.</p>
+  <fieldset><legend>04 &nbsp; After the offer</legend>
+    <div><!-- field later --></div>
+    <button type="button" id="matched">Match my old rate</button>
+  </fieldset>
+  <button class="primary">Compare my options ↓</button>
+</form>
+<section id="results" aria-label="Your comparison" tabindex="-1">
+  <p id="alert" role="alert"></p>
+  <div id="outcome" hidden>
+    <div class="receipt">
+      <div class="row"><strong id="badge"></strong><span id="duration"></span></div>
+      <h2 id="verdict" aria-live="polite"></h2>
+      <p id="cash-note"></p>
+      <dl>
+        <div><dt id="device-caption"></dt><dd id="equipment"></dd></div>
+        <div><dt>Change in service cost</dt><dd id="premium"></dd></div>
+        <div><dt>Upfront and fees</dt><dd id="setup"></dd></div>
+        <div><dt>Buyout</dt><dd id="final"></dd></div>
+        <div><dt>Usable store credit</dt><dd id="credit"></dd></div>
+        <div><dt>Effective phone cost</dt><dd id="effective"></dd></div>
+      </dl>
+      <p id="detail"></p>
+      <p id="card-note"></p>
+      <strong id="threshold"></strong>
+    </div>
+    <div class="paper">
+      <h2>What leaves your account?</h2>
+      <p>Bars show payments for the phone and service. Net cost subtracts usable store credit and the value of any phone you keep.</p>
+      <div class="line heading"><span>Option</span><span>Paid</span><span>Net cost</span></div>
+      <div class="line"><span>Buy outright<small id="term0"></small></span><b id="cash0"></b><b id="net0"></b></div>
+      <div class="rail"><i id="band0"></i></div>
+      <div class="line"><span>Finance &amp; keep<small id="term1"></small></span><b id="cash1"></b><b id="net1"></b></div>
+      <div class="rail"><i id="band1"></i></div>
+      <div class="line conditional"><span>Finance &amp; return<small id="term2"></small></span><b id="cash2"></b><b id="net2"></b></div>
+      <div class="rail conditional"><i id="band2"></i></div>
+      <p class="conditional" id="return-vs-buy"></p><strong class="conditional" id="end"></strong>
+      <p class="conditional">Assumes an accepted return with no further charge. Check the condition rules and deadline in your offer.</p>
+      <h3>What if my old rate is gone?</h3><strong id="after"></strong>
+      <p id="lost"></p>
+      <div class="row"><a href="#later">Edit future price</a><a href="#quote">Edit offer ↑</a></div>
+    </div>
+  </div>
+</section></div>
+<section id="bench" class="paper">
+  <h2>How does the service price compare?</h2>
+  <p>Open a 2025 Canadian price study in Internet Bills. Compare the service alone, before tax. The study is a historical benchmark. Only the area and service level go into the link.</p>
+  <div class="links"><label>Data allowance<select id="tier"><option value="2">5+ GB</option><option value="3">20+ GB</option><option value="4" selected>50+ GB</option><option value="5">100+ GB</option></select></label>
+    <label>Study area<select id="area"><option>Canada</option><option value="BC">British Columbia</option><option value="MB">Manitoba</option><option value="NS">Nova Scotia</option><option value="ON">Ontario</option><option value="QC">Québec</option><option value="SK">Saskatchewan</option></select></label>
+    <a id="benchmark" href="/internetbills/#service=mobile&amp;level=4&amp;region=Canada&amp;year=2025">Read the study prices →</a></div>
+</section>
+<details id="method"><summary>Assumptions and sources</summary>
+  <p>These sample quotes are fictional. Both routes use the same term and constant monthly prices. For the carrier, add the device payments, extra service cost, one-time charges and buyout, then subtract usable store credit. A negative effective cost means the service savings and credits exceed the other charges.</p>
+  <p>The service target divides the remaining budget after all other carrier costs by the term, rounded down to cents. The extra year assumes the same phone is still in use with both ownership options. The model excludes early cancellation, time value of money and future charges you did not enter.</p>
+  <p>Check your agreement before comparing. See an example of <a href="https://www.telus.com/en/support/article/telus-bring-it-back-end-of-term">carrier return conditions</a> and the <a href="https://ised-isde.canada.ca/site/strategic-policy-sector/en/telecommunications-policy/price-comparisons-wireline-wireless-and-internet-services-canada-and-foreign-jurisdictions-2025">ISED comparison study</a>. For expiring discounts and bill credits, use the <a href="../mobile-device-financing/">monthly schedule calculator</a>.</p>
+</details></main>
+<footer><a href="https://coolcode.ca/">CoolCode.ca</a> <a href="{{SOURCE_URL}}">Code and methods</a> {{ISSUE_LINK}} <span>By Jeffrey Dyer</span></footer>
+</body></html>

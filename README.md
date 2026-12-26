@@ -1,9 +1,9 @@
 # [Internet Bills](https://coolcode.ca/internetbills/)
 
-Compare your home internet or mobile bill with Canadian price studies. Explore what different speeds and data allowances cost across regions and years.
+Compare your bill with Canadian price studies, check what happens when a promotion ends or decide whether to buy, finance or return a phone.
 
 <!-- coolcode:guide -->
-Try After the promo and move from month 12 to 13 to see a discount expire. Compare dated offers, then check the separate ISED study prices by year and region. Broadband history goes back to 2008.
+Try After the promo and move from month 12 to 13 to see a discount expire. Choose Compare these in Plan Cost to add taxes, credits and up to eight more quotes. Try 36 months to check whether the cheaper offer stays ahead. For a phone, compare keeping your old plan with buying out or returning the device. Separate ISED price studies cover broadband back to 2008.
 <!-- /coolcode:guide -->
 
 ## Compare public prices
@@ -22,13 +22,22 @@ When a price is missing, a shortcut offers the closest year with a published val
 
 The first observation on December 24, 2026 includes 18 offers across four public pages. JUCE lists B.C. communities. Purple Cow lists Atlantic service and a smaller fibre footprint. EBOX advertises Québec plans. Eastlink shows options before region selection. An advertised offer gives no guarantee of eligibility. Price sheets and annual averages are independent. CRTC policy and procedural notes link to the December letters and require review as decisions arrive.
 
-Try the 110 Mbps JUCE observation at launch. The first 12 months at $59.95 and the next 12 at $79.95 plus $49.95 activation total $1,728.75 before tax. Change the price in either card to test another quote. Download both as a version 1 file, then use **Import** in [Plan Cost](https://coolcode.ca/plancost/). No personal quote goes into storage or a shared URL. The CSV is the visitor’s private monthly calculation.
+Try the 110 Mbps JUCE observation at launch. The first 12 months at $59.95 and the next 12 at $79.95 plus $49.95 activation total $1,728.75 before tax. Change the price in either card to test another quote. Choose **Compare these in Plan Cost**. Both quotes open directly below the chart. Change the term, add tax or try another provider. **Back to offers** keeps your calculation in memory. If you change the original offers you can keep that calculation or explicitly replace it. The original version 1 JSON download and monthly CSV are still available. Only public offer identifiers and observation times appear in the share link.
 
 [Eastlink](https://www.eastlink.ca/internet-wifi/) shows prices with a $5 monthly automatic payment discount. Its [billing terms](https://help.eastlink.ca/managing-your-account-billing/preauthorized-payment-discount/) apply it in the billing period after enrolment. The advertised rates assume the discount is in place for all 24 bills. Choose **From month 2** to add $5 to the first bill only, or **No autopay** to add $120 over two years. These choices also apply to edited rates. The first-bill adjustment goes into setup in the Plan Cost file. Installation remains separate and optional.
 
 The [EBOX Québec](https://www.ebox.ca/en/quebec/residential/internet-packages/) observation includes the $5.95 monthly equipment rental in the advertised amount. A promotional prepaid card with separate eligibility and redemption deadlines does not reduce the bill. Updated eligibility notes create new dated editions even when the bill stays the same. Use the UTC time to distinguish observations on the same day. Earlier editions keep their original evidence and may have fewer options.
 
+## [Plan Cost](https://coolcode.ca/internetbills/plancost/)
+
+Compare two to ten offers over one to 120 months. The [internet promotion example](https://coolcode.ca/internetbills/plancost/internet-promotion/) saves $105 over two years but costs $15 more by month 36. Check the [device financing example](https://coolcode.ca/internetbills/plancost/mobile-device-financing/) for equipment instalments, credits and a buyout, or [compare buying, financing and returning a phone](https://coolcode.ca/internetbills/plancost/phone-deal/). See the [calculator guide](merged/plancost/README.md) for the assumptions.
+
+Your quotes, including tax rates and edits, stay in this tab unless you explicitly download or save a comparison. **Save comparison on this device** uses the existing `coolcode:plancost:comparison:v1` key on the same origin. You can load and delete older comparisons. Exported version 1 files still import in either view. The in-page calculator uses the same form and math as the dedicated page. It loads on demand without an extra page visit.
+
 ## Expand or customize
+
+The calculator source moved here from [Plan Cost](https://github.com/jsdyer/plancost/tree/cfd6f4739d0ce047df58f3d6ec6704d0383a4444). Edit `merged/plancost/web/examples.json` to add dated examples with unique slugs. Keep the two calculator markers around the shared form in `merged/plancost/web/index.html`. Adjust the device example in `merged/plancost/web/phone.mjs`. The ordinary Internet Bills build generates the calculator pages, embedded form and phone example together. The tests below include the calculator checks.
+
 
 Run `python3 -m pip install -r requirements.txt` for collection and tests. Set the public pages, regions, accepted minimums and initial selections in `offers.json`. Add a parser in `scripts/offers.py` for a new layout. Preserve stable plan identifiers and prior units. Store money in cents, including setup, monthly equipment and promotional and regular rates. Use null where typical speed, latency or access technology has not been verified. Confirm a withdrawal before accepting the exact missing IDs in that source’s `reviewed_removals` array, then remove the override after the accepted run.
 

@@ -21,3 +21,12 @@ output{font-variant-numeric:tabular-nums;font-weight:660}#changes,#cross,#status
 @media print{.actions,nav,.switch,.skip{display:none}body{background:white}.chart{print-color-adjust:exact}.record,.chart{break-inside:avoid}}
 
 #jump{display:none}@media(max-width:820px){#jump{display:block;background:#d0f6e4;border-radius:10px;padding:12px}}
+
+#open-plan{background:#00605a}#open-plan:hover{background:#004d46}
+#plan-panel{padding:clamp(8px,2vw,24px);background:#eff3fe;border-radius:16px;border:1px solid #9aaed9}
+#plan-title:focus-visible{outline:3px solid #17497f}
+#plan-error:empty{margin:0}
+#plan-stale{padding:.8rem 1rem;margin-bottom:1rem;border-left:5px solid #99500a;background:#fff3dd}
+#plan-stale p{margin-top:0}
+button:disabled{opacity:.55;cursor:not-allowed}
+@media print{#back-to-offers,#replace-plan{display:none}}

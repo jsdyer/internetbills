@@ -1,0 +1,30 @@
+{
+  "id": "plancost",
+  "title": "Internet & Mobile Plan Cost Calculator",
+  "description": "Compare internet and mobile offers over time. Check the cost of keeping a financed phone, losing an old rate or returning the device.",
+  "category": "money",
+  "tags": [
+    "internet",
+    "mobile plans",
+    "promotions",
+    "bill credits",
+    "break-even",
+    "Canada",
+    "calculator",
+    "BYOD",
+    "device return",
+    "phone financing",
+    "store card",
+    "phone buyout",
+    "Boxing Day"
+  ],
+  "icon": "calculator",
+  "url": "/internetbills/plancost/",
+  "source": "https://github.com/jsdyer/internetbills/tree/main/merged/plancost",
+  "hosting": "project",
+  "access": "browser",
+  "data_info": {
+    "mode": "local",
+    "detail": "User-entered offer terms and illustrative examples are calculated in the browser."
+  }
+}
