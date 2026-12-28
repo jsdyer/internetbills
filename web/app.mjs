@@ -12,6 +12,7 @@ import {
   meter,
   link,
 } from './common.mjs';
+import { issueFilters, studyIssues } from './complaints.mjs';
 import { money, compare, referencePrice, closestYear } from './model.mjs';
 const state = () =>
   Object.fromEntries(
@@ -34,6 +35,10 @@ async function main() {
   $('newSource').href = cfg.sources['2025'];
   $('oldSource').href = cfg.sources['2023'];
   let price, pinned;
+  const filters = issueFilters(params);
+  const study = () => pinned
+    ? { ...state(), pinArea: pinned.region, pinYear: pinned.year }
+    : state();
   function selectCell(region, year) {
     $('region').value = region;
     $('year').value = String(year);
@@ -170,6 +175,12 @@ async function main() {
       link('Open the ' + (old ? '2023' : '2025') + ' study table', url),
     );
     compareCells(hist, r, y, s);
+    const issues = studyIssues(study(), filters, params.get('region'));
+    $('complaints').hidden = !issues;
+    if (issues) {
+      $('issueLink').href = issues.href;
+      $('issueLink').textContent = issues.label;
+    }
     $('method').textContent = old
       ? 'Original 2023 speed bands. Some series begin later than 2008. The three northern cities have a separate 2023 observation only.'
       : (mobile
@@ -289,8 +300,6 @@ async function main() {
   if (cfg.bands[params.get('service')] instanceof Array)
     $('service').value = params.get('service');
   draw(true, Object.fromEntries(params));
-  ready(() => pinned
-    ? { ...state(), pinArea: pinned.region, pinYear: pinned.year }
-    : state());
+  ready(study);
 }
 main().catch(fail);

@@ -30,3 +30,6 @@ output{font-variant-numeric:tabular-nums;font-weight:660}#changes,#cross,#status
 #plan-stale p{margin-top:0}
 button:disabled{opacity:.55;cursor:not-allowed}
 @media print{#back-to-offers,#replace-plan{display:none}}
+
+#complaints { background:#d4ebfc; padding:0 .85rem .7rem; border-radius:12px }
+#issueLink { display:inline-flex; align-items:center; min-height:44px; padding:.45rem 0; text-underline-offset:.2em }

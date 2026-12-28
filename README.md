@@ -3,7 +3,7 @@
 Compare your bill with Canadian price studies, check what happens when a promotion ends or decide whether to buy, finance or return a phone.
 
 <!-- coolcode:guide -->
-Try After the promo and move from month 12 to 13 to see a discount expire. Choose Compare these in Plan Cost to add taxes, credits and up to eight more quotes. Try 36 months to check whether the cheaper offer stays ahead. For a phone, compare keeping your old plan with buying out or returning the device. Separate ISED price studies cover broadband back to 2008.
+Try After the promo and move from month 12 to 13 to see a discount expire. Choose Compare these in Plan Cost to add taxes, credits and up to eight more quotes. Try 36 months to check whether the cheaper offer stays ahead. For a phone, compare keeping your old plan with buying out or returning the device. Separate ISED price studies cover broadband back to 2008. Follow a recent study or offer to CCTS Ledger to check what people reported about the service. Complaint counts cannot tell you the risk per subscriber.
 <!-- /coolcode:guide -->
 
 ## Compare public prices
@@ -27,6 +27,14 @@ Try the 110 Mbps JUCE observation at launch. The first 12 months at $59.95 and t
 [Eastlink](https://www.eastlink.ca/internet-wifi/) shows prices with a $5 monthly automatic payment discount. Its [billing terms](https://help.eastlink.ca/managing-your-account-billing/preauthorized-payment-discount/) apply it in the billing period after enrolment. The advertised rates assume the discount is in place for all 24 bills. Choose **From month 2** to add $5 to the first bill only, or **No autopay** to add $120 over two years. These choices also apply to edited rates. The first-bill adjustment goes into setup in the Plan Cost file. Installation remains separate and optional.
 
 The [EBOX Québec](https://www.ebox.ca/en/quebec/residential/internet-packages/) observation includes the $5.95 monthly equipment rental in the advertised amount. A promotional prepaid card with separate eligibility and redemption deadlines does not reduce the bill. Updated eligibility notes create new dated editions even when the bill stays the same. Use the UTC time to distinguish observations on the same day. Earlier editions keep their original evidence and may have fewer options.
+
+## Check complaint topics
+
+[Compare two EBOX speeds](https://coolcode.ca/internetbills/offers/#A=ebox-150&B=ebox-500) and follow the CCTS link below the offers to see internet issues in Quebec. The year ending July 2025 predates these offers. One complaint can describe several issues. Subscriber totals are unavailable, so the counts cannot measure your chance of experiencing a problem.
+
+The two offer choices travel as public IDs with exact observation times. EBOX, Eastlink and Purple Cow have reviewed CCTS provider labels. Two matched brands open side by side. With only JUCE selected the link covers all providers in British Columbia and explains the gap. In the 2025 ISED study, choose a year from 2023 to 2025 to open internet or wireless issues for the corresponding area. The study year and the CCTS year ending in July describe different periods.
+
+Links open the ledger in a new tab to preserve your edits. The return link can restore the original study level and pin or both published offers. A visit from CCTS Ledger can also retain its provider pair, report year, province, service, scope and category. Private charges, service quantities, custom quotes and Plan Cost files stay out of these links and the public share links. Keep the exact labels in web/complaints.mjs aligned with CCTS Ledger’s web/prices.mjs when adding a matching provider, province or year.
 
 ## [Plan Cost](https://coolcode.ca/internetbills/plancost/)
 

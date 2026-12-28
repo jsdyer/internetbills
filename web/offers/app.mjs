@@ -1,3 +1,4 @@
+import {issueFilters,offerIssues} from '../complaints.mjs'
 import {bills,toPlan,observations,paymentTiming} from './model.mjs'
 const $=id=>document.getElementById(id)
 const money=v=>(v/100).toLocaleString('en-CA',{style:'currency',currency:'CAD'})
@@ -15,8 +16,11 @@ async function start(){
  const rows=observations(data,Object.keys(data)),all=rows.filter(r=>r.latest&&status.sources.includes(r.key))
  const observed=r=>r.date.slice(0,16).replace('T',' ')+' UTC'
  const params=new URLSearchParams(location.hash.slice(1))
+ const filters=issueFilters(params)
  const letters=['A','B']
- const find=arg=>rows.find(r=>r.token===arg)||all.find(r=>r.id===arg)
+ // A public plan ID may outlive its current listing. Fall back to its
+ // newest archived observation before considering an unrelated default.
+ const find=arg=>rows.find(r=>r.token===arg)||all.find(r=>r.id===arg)||rows.find(r=>r.id===arg)
  const pair=letters.map((k,i)=>find(params.get(k))||find(status.defaults[i])||all[i]||all[0])
  let mode='charge',plans,series
  // Mount only on demand. A snapshot keeps changes to either comparison separate.
@@ -131,7 +135,12 @@ async function start(){
  function render(){
    const hash=new URLSearchParams({A:pair[0].token,B:pair[1].token})
    $('permalink').href='#'+hash
+   for(const [key,value] of Object.entries(filters))hash.set(key,value)
    history.replaceState(null,'','#'+hash)
+   const issues=offerIssues(pair,filters)
+   $('issueLink').href=issues.href
+   $('issueLink').textContent=issues.label
+   $('unmatched').textContent=issues.missing.length?'No CCTS match for '+issues.missing.join(' or ')+'. ':''
    $('cross').hidden=pair[0].area===pair[1].area
    try{plans=letters.map(read);series=plans.map(bills)}
    catch(err){

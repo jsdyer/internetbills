@@ -203,3 +203,6 @@ button.hbar.picked i { background:#a94819 }
  .paths a span{font-size:.81rem;text-align:right}
 }
 @media print{.paths{display:none}}
+
+#complaints { border-top:1px solid #577189; padding-top:.4rem; margin:1rem 0 0 }
+#issueLink { display:inline-flex; align-items:center; font-weight:700; min-height:44px; text-underline-offset:.2em }

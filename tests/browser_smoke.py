@@ -32,6 +32,10 @@ def exercise(page):
     page.click("#swap")
     assert "$4.91 more" in page.inner_text("#reference")
     assert "$16.35" in page.inner_text("#receipt")
+    issues = page.get_attribute("#issueLink", "href")
+    assert "line=Internet" in issues and "pinYear=2024" in issues
+    assert "bill=" not in issues and "speed=" not in issues
+    assert page.get_attribute("#issueLink", "target") == "_blank"
     page.click("#share")
     assert "pinArea=Canada" in page.url and "pinYear=2024" in page.url
     assert "bill=" not in page.url and "speed=" not in page.url
@@ -48,7 +52,9 @@ def exercise(page):
     page.select_option("#level", "6")
     assert "No published price" in page.inner_text("#headline")
     assert page.get_attribute("#reference a", "href") == "#offers"
+    assert "line=Wireless" in page.get_attribute("#issueLink", "href")
     page.click("#early")
+    assert not page.is_visible("#issueLink")
     assert "$32.88" in page.inner_text("#headline")
     page.select_option("#year", "2023")
     page.select_option("#region", "Iqaluit")
@@ -93,6 +99,8 @@ def main():
             page.fill('#Aprice','121.47')
             assert '121.47' in page.inner_text('#termsA')
             assert '121.47' not in page.url
+            assert '121.47' not in page.get_attribute('#issueLink','href')
+            assert 'No CCTS match for JUCE' in page.inner_text('#unmatched')
             page.fill('#Amonths','125')
             assert page.is_disabled('#export') and page.is_disabled('#open-plan')
             page.fill('#Amonths','6')
@@ -142,6 +150,7 @@ def main():
             data=json.loads((root/'web/offers/prices.json').read_text())
             stamp=data['eastlink']['editions'][1]['observed']
             page.select_option('#cardA select[aria-label="Offer A observation"]','eastlink-940@'+stamp)
+            assert 'ip=Eastlink' in page.get_attribute('#issueLink','href')
             page.select_option('#Atiming','late')
             assert '$2,525.00' in page.inner_text('#sumA')
             page.check('#Aoptional')
